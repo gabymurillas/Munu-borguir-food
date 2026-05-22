@@ -23,7 +23,7 @@ class CurrencyService {
     }
 
     toggleMoneda() {
-        if (this.tasaOficial === 0) return null;
+        if (!this.tasaOficial) return null;
         this.enDolares = !this.enDolares;
         return this.enDolares;
     }

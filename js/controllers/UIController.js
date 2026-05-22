@@ -360,7 +360,7 @@ class UIController {
                 document.querySelectorAll(`.precio-valor[data-price-id="${id}"]`).forEach(el => {
                     const newPrice = parseFloat(amount);
                     el.dataset.usd = newPrice;
-                    if (this.currency.monedaActual === 'USD') {
+                    if (this.currency.enDolares) {
                         el.innerText = `$${newPrice.toFixed(2)}`;
                     } else {
                         el.innerText = `Bs. ${this.currency.convertir(newPrice).toFixed(2)}`;
