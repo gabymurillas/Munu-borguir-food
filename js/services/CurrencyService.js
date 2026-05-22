@@ -10,13 +10,11 @@ class CurrencyService {
 
     async obtenerTasa() {
         try {
-            const respuesta = await fetch(Config.apiBCV, {
-                headers: { 'X-API-Key': Config.apiKeyBCV }
-            });
+            const respuesta = await fetch(Config.apiBCV);
             if (!respuesta.ok) throw new Error('Conexión fallida con API de BCV');
-            
+
             const datos = await respuesta.json();
-            this.tasaOficial = datos.tasa;
+            this.tasaOficial = datos.promedio;
             if (this.onTasaObtenida) this.onTasaObtenida(this.tasaOficial);
         } catch (error) {
             console.error('Error obteniendo la tasa:', error);
