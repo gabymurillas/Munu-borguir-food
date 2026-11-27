@@ -12,8 +12,13 @@ export default function RateLabel() {
         ? 'cargando…'
         : 'no disponible';
 
+  const updated =
+    state.status === 'ready' && state.rate.updatedAt
+      ? new Date(state.rate.updatedAt).toLocaleDateString('es-VE', { dateStyle: 'medium' })
+      : undefined;
+
   return (
-    <span aria-live="polite">
+    <span aria-live="polite" title={updated ? `Actualizada: ${updated}` : undefined}>
       Tasa BCV: <span class="tabular-nums">{text}</span>
     </span>
   );

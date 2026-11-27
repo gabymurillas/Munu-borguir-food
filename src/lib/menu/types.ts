@@ -8,6 +8,7 @@ export interface Category {
   description?: string;
   icon: CategoryIcon;
   allowToppings: boolean;
+  layout: 'grid' | 'list';
 }
 
 export interface Variant {

@@ -38,6 +38,8 @@ const categorySchema = z.object({
   description: z.string().min(1).optional(),
   icon: z.enum(['burger', 'hotdog', 'fries', 'drink', 'combo']),
   allowToppings: z.boolean().optional(),
+  /** "list" = filas compactas (combos, bebidas); por defecto, grilla de tarjetas. */
+  layout: z.enum(['grid', 'list']).optional(),
 });
 
 const toppingSchema = z.object({ id, name: z.string().min(1), price });

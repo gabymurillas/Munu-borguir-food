@@ -6,7 +6,7 @@ import Price from '@/components/ui/Price';
 import QuantityStepper from '@/components/ui/QuantityStepper';
 import ProductImage from '@/components/menu/ProductImage';
 import { site } from '@/config/site';
-import { formatUsd, formatVes, usdCentsToVes } from '@/lib/money';
+import { formatVes, usdCentsToVes } from '@/lib/money';
 import {
   PAYMENT_LABELS,
   buildOrderMessage,
@@ -113,8 +113,8 @@ export default function CheckoutForm() {
                     </span>
                   )}
                   {line.note && <span class="text-xs text-ink-muted italic">“{line.note}”</span>}
-                  <span class="mt-0.5 font-display font-extrabold tabular-nums">
-                    {formatUsd(line.totalCents)}
+                  <span class="mt-0.5">
+                    <Price cents={line.totalCents} />
                   </span>
                 </div>
                 <QuantityStepper
@@ -143,18 +143,22 @@ export default function CheckoutForm() {
             {(['delivery', 'pickup'] as const).map((option) => {
               const selected = customer.fulfillment === option;
               return (
-                <button
+                <label
                   key={option}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  onClick={() => $customer.setKey('fulfillment', option)}
-                  class={`h-11 rounded-xl text-sm font-bold transition-colors ${
+                  class={`grid h-11 cursor-pointer place-items-center rounded-xl text-sm font-bold transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ink ${
                     selected ? 'bg-ink text-white' : 'text-ink'
                   }`}
                 >
+                  <input
+                    type="radio"
+                    name="fulfillment"
+                    value={option}
+                    checked={selected}
+                    onChange={() => $customer.setKey('fulfillment', option)}
+                    class="sr-only"
+                  />
                   {option === 'delivery' ? 'Delivery' : 'Retiro en el local'}
-                </button>
+                </label>
               );
             })}
           </div>
@@ -237,7 +241,7 @@ export default function CheckoutForm() {
       <aside class="sticky bottom-0 -mx-4 flex flex-col gap-2 rounded-t-3xl border-t border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:top-6 lg:mx-0 lg:rounded-3xl lg:border lg:p-5">
         <div class="flex justify-between text-sm text-ink-muted">
           <span>Subtotal</span>
-          <span class="tabular-nums">{formatUsd(total)}</span>
+          <Price cents={total} class="text-sm font-semibold" />
         </div>
         <div class="flex justify-between text-sm text-ink-muted">
           <span>Delivery</span>

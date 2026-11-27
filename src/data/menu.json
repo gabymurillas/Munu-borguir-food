@@ -24,25 +24,29 @@
       "id": "combos",
       "name": "Combos Borguir's",
       "description": "Con refresco de 400 ml.",
-      "icon": "combo"
+      "icon": "combo",
+      "layout": "list"
     },
     {
       "id": "combos-perros",
       "name": "Combo perros",
       "description": "Con refresco de 400 ml.",
-      "icon": "hotdog"
+      "icon": "hotdog",
+      "layout": "list"
     },
     {
       "id": "combos-hamburguesas",
       "name": "Combo hamburguesas",
       "description": "Con refresco de 400 ml.",
-      "icon": "combo"
+      "icon": "combo",
+      "layout": "list"
     },
     {
       "id": "combos-fries",
       "name": "Combos fries",
       "description": "Tu Borguir favorita con papas fritas.",
-      "icon": "fries"
+      "icon": "fries",
+      "layout": "list"
     },
     {
       "id": "papas",
@@ -52,7 +56,8 @@
     {
       "id": "bebidas",
       "name": "Bebidas",
-      "icon": "drink"
+      "icon": "drink",
+      "layout": "list"
     }
   ],
 

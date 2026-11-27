@@ -2,7 +2,6 @@ import { useStore } from '@nanostores/preact';
 import { useHydrated } from '@/hooks/useHydratedStore';
 import Price from '@/components/ui/Price';
 import FoodIcon from '@/components/icons/FoodIcon';
-import { formatUsd } from '@/lib/money';
 import { $cartTotalCents, $pricedLines } from '@/stores/cart';
 
 /** Resumen lateral del pedido en escritorio. */
@@ -44,7 +43,7 @@ export default function CartSummary() {
                     </span>
                   )}
                 </span>
-                <span class="font-bold tabular-nums">{formatUsd(line.totalCents)}</span>
+                <Price cents={line.totalCents} class="text-sm" />
               </li>
             ))}
           </ul>

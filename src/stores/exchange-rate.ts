@@ -3,7 +3,7 @@ import { site } from '@/config/site';
 import { loadExchangeRate } from '@/lib/exchange-rate';
 import type { ExchangeRate } from '@/lib/exchange-rate';
 
-export type RateState =
+type RateState =
   { status: 'loading' } | { status: 'ready'; rate: ExchangeRate } | { status: 'unavailable' };
 
 export const $exchangeRate = atom<RateState>({ status: 'loading' });

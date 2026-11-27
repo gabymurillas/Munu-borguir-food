@@ -1,16 +1,11 @@
 import { useStore } from '@nanostores/preact';
 import { useMemo } from 'preact/hooks';
 import { featuredProducts, menu } from '@/lib/menu/catalog';
-import type { Category, Product } from '@/lib/menu/types';
+import type { Product } from '@/lib/menu/types';
 import { normalizeText } from '@/lib/text';
 import { $searchQuery } from '@/stores/ui';
 import ProductCard from './ProductCard';
 import ProductRow from './ProductRow';
-
-/** Categorías que se muestran como lista de filas en vez de grilla de tarjetas. */
-const ROW_LAYOUT: ReadonlySet<Category['icon']> = new Set(['combo', 'drink']);
-const isRowCategory = (category: Category) =>
-  ROW_LAYOUT.has(category.icon) || category.id.startsWith('combos');
 
 const searchIndex = new Map(
   menu.products.map((p) => [p.id, normalizeText(`${p.name} ${p.description ?? ''}`)]),
@@ -72,7 +67,7 @@ export default function MenuCatalog() {
           key={category.id}
           id={category.id}
           aria-labelledby={`titulo-${category.id}`}
-          class="flex scroll-mt-32 flex-col gap-3"
+          class="flex flex-col gap-3"
         >
           <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2
@@ -84,7 +79,7 @@ export default function MenuCatalog() {
             {category.description && <p class="text-sm text-ink-muted">{category.description}</p>}
           </div>
 
-          {isRowCategory(category) ? (
+          {category.layout === 'list' ? (
             <div class="grid gap-2.5 md:grid-cols-2">
               {products.map((product) => (
                 <ProductRow key={product.id} product={product} />

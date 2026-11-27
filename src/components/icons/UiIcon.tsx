@@ -11,12 +11,10 @@ const PATHS = {
   minus: ['M5 12h14'],
   back: ['m15 18-6-6 6-6'],
   close: ['M18 6 6 18', 'M6 6l12 12'],
-  swap: ['M7 7h11l-3-3', 'M17 17H6l3 3'],
   pin: [
     'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z',
     'M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
   ],
-  clock: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M12 7v5l3 2'],
   copy: ['M9 9h11v11H9z', 'M5 15H4V4h11v1'],
   check: ['m5 12 5 5L20 7'],
   trash: ['M4 7h16', 'M10 11v6M14 11v6', 'M6 7l1 13h10l1-13', 'M9 7V4h6v3'],
@@ -26,7 +24,7 @@ const PATHS = {
   ],
 } as const;
 
-export type UiIconName = keyof typeof PATHS;
+type UiIconName = keyof typeof PATHS;
 
 interface Props {
   name: UiIconName;

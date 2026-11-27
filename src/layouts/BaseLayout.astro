@@ -13,7 +13,6 @@ const { title, description = site.description, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · Menú`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
-const [opensH, opensM] = site.hours.opens.split(':');
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'FastFoodRestaurant',
@@ -32,7 +31,7 @@ const structuredData = {
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: `${opensH}:${opensM}`,
+    opens: site.hours.opens,
     closes: site.hours.closes,
   },
 };

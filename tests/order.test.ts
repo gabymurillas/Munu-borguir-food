@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addItem, priceLines } from '@/lib/cart';
 import { getProduct, getTopping } from '@/lib/menu/catalog';
-import { buildOrderMessage, validateOrder, whatsappUrl } from '@/lib/order';
+import { buildOrderMessage, isPaymentMethod, validateOrder, whatsappUrl } from '@/lib/order';
 import type { CustomerDetails } from '@/lib/order';
 
 const lines = priceLines(
@@ -57,5 +57,14 @@ describe('buildOrderMessage', () => {
     expect(whatsappUrl('584120000000', 'Hola & chao')).toBe(
       'https://wa.me/584120000000?text=Hola%20%26%20chao',
     );
+  });
+});
+
+describe('isPaymentMethod', () => {
+  it('acepta solo métodos vigentes', () => {
+    expect(isPaymentMethod('pago-movil')).toBe(true);
+    expect(isPaymentMethod('efectivo-usd')).toBe(true);
+    expect(isPaymentMethod('punto-venta')).toBe(false);
+    expect(isPaymentMethod('toString')).toBe(false);
   });
 });

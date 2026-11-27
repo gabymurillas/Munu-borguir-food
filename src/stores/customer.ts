@@ -1,4 +1,5 @@
 import { persistentMap } from '@nanostores/persistent';
+import { isPaymentMethod } from '@/lib/order';
 import type { Fulfillment, PaymentMethod } from '@/lib/order';
 
 /**
@@ -18,3 +19,10 @@ export const $customer = persistentMap<CustomerStore>('bf:customer:', {
   fulfillment: 'delivery',
   payment: 'pago-movil',
 });
+
+// localStorage puede traer valores de versiones anteriores (ej. un método de pago retirado).
+const stored = $customer.get();
+if (!isPaymentMethod(stored.payment)) $customer.setKey('payment', 'pago-movil');
+if (stored.fulfillment !== 'delivery' && stored.fulfillment !== 'pickup') {
+  $customer.setKey('fulfillment', 'delivery');
+}

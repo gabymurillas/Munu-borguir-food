@@ -39,6 +39,17 @@ export default function ProductSheet() {
     }
   }, [product]);
 
+  // iOS Safari permite hacer scroll a la página detrás de un <dialog> modal: se bloquea a mano.
+  useEffect(() => {
+    if (!product) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = 'hidden';
+    return () => {
+      root.style.overflow = previous;
+    };
+  }, [product]);
+
   const toppings = useMemo(() => (product ? toppingsFor(product) : []), [product]);
 
   const unitCents = useMemo(() => {

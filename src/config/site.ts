@@ -47,5 +47,3 @@ export const site = {
     cacheTtlMs: 30 * 60 * 1000,
   },
 } as const;
-
-export type Site = typeof site;

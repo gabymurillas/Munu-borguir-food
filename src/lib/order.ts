@@ -2,13 +2,15 @@ import { formatUsd, formatVes, usdCentsToVes } from '@/lib/money';
 import type { PricedLine } from '@/lib/cart';
 
 export type Fulfillment = 'delivery' | 'pickup';
-export type PaymentMethod = 'pago-movil' | 'efectivo-usd' | 'punto-venta';
+export type PaymentMethod = 'pago-movil' | 'efectivo-usd';
 
 export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
   'pago-movil': 'Pago Móvil',
   'efectivo-usd': 'Efectivo (USD)',
-  'punto-venta': 'Punto de venta / Bs en efectivo',
 };
+
+export const isPaymentMethod = (value: string): value is PaymentMethod =>
+  Object.hasOwn(PAYMENT_LABELS, value);
 
 export interface CustomerDetails {
   name: string;

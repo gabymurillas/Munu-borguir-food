@@ -6,7 +6,7 @@ const toMinutes = (hhmm: string): number => {
 };
 
 /** Minutos transcurridos del día en la zona horaria indicada. */
-export function minutesInTimeZone(date: Date, timeZone: string): number {
+function minutesInTimeZone(date: Date, timeZone: string): number {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone,
     hour: '2-digit',

@@ -55,6 +55,12 @@ describe('normalizeMenu', () => {
     expect(clasica?.variants).toEqual([{ id: DEFAULT_VARIANT_ID, label: '', priceCents: 280 }]);
   });
 
+  it('usa grilla por defecto y respeta layout "list"', () => {
+    const layout = (id: string) => menu.categories.find((c) => c.id === id)?.layout;
+    expect(layout('hamburguesas')).toBe('grid');
+    expect(layout('bebidas')).toBe('list');
+  });
+
   it('mantiene variantes explícitas', () => {
     const papas = menu.products.find((p) => p.id === 'papas-fritas');
     expect(papas?.variants.map((v) => v.priceCents)).toEqual([250, 450]);

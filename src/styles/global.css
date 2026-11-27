@@ -7,9 +7,7 @@
    bg-brand, text-ink, border-line, font-display, etc. */
 @theme {
   --color-brand: #f5b400;
-  --color-brand-strong: #e0a300;
   --color-ink: #4a1e0e;
-  --color-ink-soft: #5a2a16;
   --color-ink-muted: #7a5442;
   --color-cream: #f7f0e1;
   --color-cream-deep: #efe3cb;
@@ -33,7 +31,8 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 8rem;
+    /* Alto de la barra de categorías fija + aire. Aplica a enlaces #categoria y scrollIntoView. */
+    scroll-padding-top: 5rem;
   }
 
   body {
