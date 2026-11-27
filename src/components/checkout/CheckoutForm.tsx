@@ -5,7 +5,7 @@ import UiIcon from '@/components/icons/UiIcon';
 import Price from '@/components/ui/Price';
 import QuantityStepper from '@/components/ui/QuantityStepper';
 import ProductImage from '@/components/menu/ProductImage';
-import { site } from '@/config/site';
+import { business } from '@/config/business';
 import { formatVes, usdCentsToVes } from '@/lib/money';
 import {
   PAYMENT_LABELS,
@@ -44,7 +44,7 @@ export default function CheckoutForm() {
       return;
     }
     const message = buildOrderMessage(lines, customer, rate);
-    window.location.assign(whatsappUrl(site.contact.whatsapp, message));
+    window.location.assign(whatsappUrl(business.whatsapp, message));
   };
 
   if (!hydrated) {
@@ -205,7 +205,7 @@ export default function CheckoutForm() {
             </label>
           ) : (
             <p class="flex items-center gap-2 rounded-xl bg-white p-3 text-sm">
-              <UiIcon name="pin" class="shrink-0" /> Retira en {site.address.label}
+              <UiIcon name="pin" class="shrink-0" /> Retira en {business.address.label}
             </p>
           )}
         </section>

@@ -47,3 +47,12 @@ export function timeAgo(date: Date, now = new Date()): string {
   const days = Math.round(hours / 24);
   return `hace ${days} ${days === 1 ? 'día' : 'días'}`;
 }
+
+/** Mueve un elemento de `from` a `to` sin mutar la lista original. */
+export function move<T>(list: readonly T[], from: number, to: number): T[] {
+  if (to < 0 || to >= list.length || from === to) return [...list];
+  const next = [...list];
+  const [item] = next.splice(from, 1);
+  if (item !== undefined) next.splice(to, 0, item);
+  return next;
+}

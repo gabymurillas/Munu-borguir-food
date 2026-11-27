@@ -23,7 +23,7 @@ Menú digital de Borguir Food (San Juan de los Morros). El cliente arma su pedid
 
 ## Cómo cambiar el menú
 
-El dueño lo cambia desde el **panel `/admin`** (celular o computadora): precios, productos, fotos, "Agotado" y toppings. Al tocar **Guardar y publicar** el sitio se regenera y el menú público se actualiza en 1–2 minutos.
+El dueño lo cambia desde el **panel `/admin`** (celular o computadora): productos, precios, fotos, "Agotado", toppings, categorías (orden, formato, visibilidad), promos y datos del negocio (horario y días, dirección, WhatsApp, Pago Móvil). Al tocar **Guardar y publicar** el sitio se regenera y el menú público se actualiza en 1–2 minutos.
 
 ```
 Panel /admin ──escribe──▶ Supabase (Postgres + RLS)
@@ -33,16 +33,16 @@ Panel /admin ──escribe──▶ Supabase (Postgres + RLS)
 ```
 
 - El sitio público **no consulta la base de datos**: el menú se incrusta al compilar. Si Supabase falla, el menú sigue en línea.
-- Sin credenciales, `npm run dev` usa `src/data/menu.json` (datos de ejemplo). En Netlify, si faltan, el build falla a propósito para no publicar un menú viejo.
+- Sin credenciales, `npm run dev` usa `src/data/menu.json` y `src/data/business.json` (datos de ejemplo). En Netlify, si faltan, el build falla a propósito para no publicar un menú viejo.
 - `src/data/menu.json` también es la carga inicial de la base: `npm run db:seed:generate` crea `supabase/seed.sql`.
 
-Los datos fijos del negocio (horario, dirección, WhatsApp, Pago Móvil) están en **`src/config/site.ts`**.
+`src/config/site.ts` solo guarda lo que no cambia (nombre, zona horaria, API de la tasa). Horario, dirección, WhatsApp y Pago Móvil salen de la tabla `business_settings` (ver `src/config/business.ts`).
 
 ## Puesta en marcha de Supabase y del panel
 
 Se hace una sola vez.
 
-1. **Migración.** Supabase → SQL Editor → pega y ejecuta `supabase/migrations/20261127000100_menu_admin.sql`. Crea las tablas, los permisos (RLS), la función `save_product` y el bucket de fotos. Las tablas del sitio anterior se renombran a `legacy_*` (no se borra nada).
+1. **Migraciones.** Supabase → SQL Editor → ejecuta, en orden, `supabase/migrations/20261127000100_menu_admin.sql` (menú, permisos RLS, `save_product`, bucket de fotos; las tablas del sitio anterior se renombran a `legacy_*` sin borrarse) y `supabase/migrations/20261127000200_business_settings.sql` (datos del negocio, `save_categories`, `save_promos`).
 2. **Datos iniciales.** En el SQL Editor ejecuta `supabase/seed.sql`.
 3. **Cuenta del dueño.** Supabase → Authentication → Users → _Add user_ (correo + contraseña, marca _Auto Confirm User_). Luego en el SQL Editor:
    ```sql
@@ -74,8 +74,8 @@ src/
 │   ├── menu/          Catálogo, tarjetas, buscador, categorías, hoja de detalle
 │   └── ui/            Piezas genéricas (precio, selector de cantidad)
 ├── admin/             Panel /admin (isla Preact + supabase-js): páginas, componentes, datos
-├── config/site.ts     Datos del negocio
-├── data/menu.json     Menú (fuente de verdad)
+├── config/            site.ts (datos fijos) · business.ts (horario, dirección, pagos: desde Supabase)
+├── data/              menu.json y business.json: datos de ejemplo y carga inicial
 ├── hooks/             Hooks de Preact
 ├── layouts/           Layout base (SEO, datos estructurados)
 ├── lib/               Lógica pura y testeada: menú, dinero, carrito, pedido, tasa, horario

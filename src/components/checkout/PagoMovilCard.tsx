@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import UiIcon from '@/components/icons/UiIcon';
-import { site } from '@/config/site';
+import { business } from '@/config/business';
 
-const { bank, bankCode, phone, idNumber } = site.payments.pagoMovil;
+const { bank, bankCode, phone, idNumber } = business.pagoMovil;
 
 const ROWS = [
   { key: 'banco', label: 'Banco', value: `${bankCode} · ${bank}`, copy: bankCode },

@@ -593,7 +593,7 @@
   ],
   "promos": [
     {
-      "id": "856b6b3d-40ba-4b3f-8b1a-44007f4fcbcb",
+      "id": "9eec83d8-b4b4-4bbf-85bd-533b0c87de7f",
       "kind": "product",
       "product_id": "combo-2",
       "category_id": null,
@@ -602,7 +602,7 @@
       "position": 0
     },
     {
-      "id": "44a601d2-0290-4e5a-8004-3224f24235df",
+      "id": "a4a1085f-bf50-4744-853e-0257775b05f0",
       "kind": "product",
       "product_id": "combo-1",
       "category_id": null,
@@ -611,13 +611,30 @@
       "position": 1
     },
     {
-      "id": "f777a8c3-e44d-4d55-9b50-d2262061ed0d",
+      "id": "0509a33a-19ba-4f19-a751-d0716fc4f037",
       "kind": "category",
       "product_id": null,
       "category_id": "combos-fries",
       "eyebrow": "Combos fries",
       "title": "Tu Borguir favorita con papas",
       "position": 2
+    }
+  ],
+  "business_settings": [
+    {
+      "id": true,
+      "whatsapp": "584124406271",
+      "opens": "18:30:00",
+      "closes": "23:00:00",
+      "open_days": [1, 2, 3, 4, 5, 6, 7],
+      "address_label": "Bellavista, San Juan de los Morros · urb. Bella Vista",
+      "street": "Urb. Bella Vista",
+      "locality": "San Juan de los Morros",
+      "region": "Guárico",
+      "pm_bank": "Banco de Venezuela",
+      "pm_bank_code": "0102",
+      "pm_phone": "04243344673",
+      "pm_id_number": "8997068"
     }
   ]
 }

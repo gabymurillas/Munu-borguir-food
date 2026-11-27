@@ -7,6 +7,7 @@ import { assertValidMenu, type MenuInput } from '@/lib/menu/schema';
 
 // Las filas del fixture salen de una base PostgreSQL real cargada con supabase/seed.sql.
 type Rows = Parameters<typeof mapRowsToMenu>[0];
+// El fixture también trae business_settings (lo usa tests/business.test.ts).
 const fixture = rows as unknown as Rows;
 
 describe('mapRowsToMenu', () => {

@@ -5,15 +5,28 @@ import { useEffect, useState } from 'preact/hooks';
  * así que no hace falta configurar redirecciones en el servidor.
  */
 export type Route =
-  { name: 'products' } | { name: 'product'; id: string | null } | { name: 'toppings' };
+  | { name: 'products' }
+  | { name: 'product'; id: string | null }
+  | { name: 'toppings' }
+  | { name: 'categories' }
+  | { name: 'promos' }
+  | { name: 'business' }
+  | { name: 'more' };
+
+const SECTIONS: Record<string, Route> = {
+  toppings: { name: 'toppings' },
+  categorias: { name: 'categories' },
+  promos: { name: 'promos' },
+  negocio: { name: 'business' },
+  mas: { name: 'more' },
+};
 
 export function parseRoute(hash: string): Route {
-  const [section, param] = hash.replace(/^#\/?/, '').split('/');
-  if (section === 'toppings') return { name: 'toppings' };
+  const [section = '', param] = hash.replace(/^#\/?/, '').split('/');
   if (section === 'productos' && param) {
     return { name: 'product', id: param === 'nuevo' ? null : decodeURIComponent(param) };
   }
-  return { name: 'products' };
+  return SECTIONS[section] ?? { name: 'products' };
 }
 
 export const navigate = (path: string): void => {

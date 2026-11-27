@@ -3,26 +3,29 @@ import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { loadEnv, type Plugin } from 'vite';
-import { loadMenuData } from './src/lib/menu/load';
+import { loadSiteData, type SiteData } from './src/lib/menu/load';
 
 // .env local + variables del sistema (Netlify las inyecta en process.env).
 const env = { ...loadEnv('', process.cwd(), ''), ...process.env };
 
 /**
- * Módulo virtual `virtual:menu-data`: el menú se obtiene una sola vez por build
- * (Supabase o menu.json) y se incrusta en las páginas e islas que lo importan.
+ * Módulos virtuales `virtual:menu-data` y `virtual:business-data`: los datos se obtienen una
+ * sola vez por build (Supabase o src/data/*.json) y se incrustan donde se importan.
  */
-function menuData(): Plugin {
-  const id = 'virtual:menu-data';
-  const resolved = `\0${id}`;
-  let source: Promise<string> | undefined;
+function siteData(): Plugin {
+  const modules: Record<string, keyof SiteData> = {
+    'virtual:menu-data': 'menu',
+    'virtual:business-data': 'business',
+  };
+  let data: Promise<SiteData> | undefined;
   return {
-    name: 'borguir:menu-data',
-    resolveId: (request) => (request === id ? resolved : undefined),
-    load(moduleId) {
-      if (moduleId !== resolved) return undefined;
-      source ??= loadMenuData(env).then((data) => `export default ${JSON.stringify(data)};`);
-      return source;
+    name: 'borguir:site-data',
+    resolveId: (request) => (request in modules ? `\0${request}` : undefined),
+    async load(moduleId) {
+      const key = modules[moduleId.replace(/^\0/, '')];
+      if (!moduleId.startsWith('\0') || !key) return undefined;
+      data ??= loadSiteData(env);
+      return `export default ${JSON.stringify((await data)[key])};`;
     },
   };
 }
@@ -32,6 +35,6 @@ export default defineConfig({
   site: env.URL ?? 'http://localhost:4321',
   integrations: [preact(), sitemap({ filter: (page) => !page.includes('/admin') })],
   vite: {
-    plugins: [tailwindcss(), menuData()],
+    plugins: [tailwindcss(), siteData()],
   },
 });

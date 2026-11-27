@@ -5,22 +5,41 @@ const toMinutes = (hhmm: string): number => {
   return h * 60 + m;
 };
 
-/** Minutos transcurridos del día en la zona horaria indicada. */
-function minutesInTimeZone(date: Date, timeZone: string): number {
-  const parts = new Intl.DateTimeFormat('en-GB', {
+const WEEKDAYS: Record<string, number> = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+
+/** Día ISO (1 = lunes … 7 = domingo) y minutos del día en la zona horaria indicada. */
+function localTime(date: Date, timeZone: string): { day: number; minutes: number } {
+  const parts = new Intl.DateTimeFormat('en-US', {
     timeZone,
+    weekday: 'short',
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',
   }).formatToParts(date);
-  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
-  return get('hour') * 60 + get('minute');
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return {
+    day: WEEKDAYS[get('weekday')] ?? 1,
+    minutes: Number(get('hour')) * 60 + Number(get('minute')),
+  };
 }
 
-/** Soporta horarios que cruzan la medianoche (ej. 18:30–01:00). */
-export function isOpenAt(date: Date, opens: string, closes: string, timeZone: string): boolean {
-  const now = minutesInTimeZone(date, timeZone);
+/**
+ * ¿Está abierto? Soporta horarios que cruzan la medianoche (ej. 18:30–01:00): la madrugada
+ * cuenta como parte del día en que se abrió.
+ */
+export function isOpenAt(
+  date: Date,
+  opens: string,
+  closes: string,
+  timeZone: string,
+  openDays: readonly number[] = [1, 2, 3, 4, 5, 6, 7],
+): boolean {
+  const { day, minutes } = localTime(date, timeZone);
   const start = toMinutes(opens);
   const end = toMinutes(closes);
-  return start <= end ? now >= start && now < end : now >= start || now < end;
+  const previousDay = day === 1 ? 7 : day - 1;
+
+  if (start <= end) return openDays.includes(day) && minutes >= start && minutes < end;
+  if (minutes >= start) return openDays.includes(day);
+  return minutes < end && openDays.includes(previousDay);
 }

@@ -1,6 +1,8 @@
 ---
 import '@/styles/global.css';
+import { business } from '@/config/business';
 import { site } from '@/config/site';
+import { SCHEMA_DAYS } from '@/lib/business/format';
 
 interface Props {
   title?: string;
@@ -20,19 +22,19 @@ const structuredData = {
   url: Astro.site?.href,
   servesCuisine: ['Hamburguesas', 'Perros calientes', 'Comida rápida'],
   priceRange: '$',
-  telephone: `+${site.contact.whatsapp}`,
+  telephone: `+${business.whatsapp}`,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: site.address.street,
-    addressLocality: site.address.locality,
-    addressRegion: site.address.region,
-    addressCountry: site.address.country,
+    streetAddress: business.address.street,
+    addressLocality: business.address.locality,
+    addressRegion: business.address.region,
+    addressCountry: site.country,
   },
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: site.hours.opens,
-    closes: site.hours.closes,
+    dayOfWeek: business.openDays.map((day) => SCHEMA_DAYS[day - 1]),
+    opens: business.opens,
+    closes: business.closes,
   },
 };
 ---

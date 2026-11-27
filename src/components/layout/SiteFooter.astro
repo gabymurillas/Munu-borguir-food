@@ -1,10 +1,11 @@
 ---
+import { business } from '@/config/business';
 import { site } from '@/config/site';
 import { whatsappUrl } from '@/lib/order';
 import Logo from './Logo.astro';
 
 const year = new Date().getFullYear();
-const contactUrl = whatsappUrl(site.contact.whatsapp, '¡Hola, Borguir Food!');
+const contactUrl = whatsappUrl(business.whatsapp, '¡Hola, Borguir Food!');
 ---
 
 <footer class="bg-ink text-white">
@@ -12,11 +13,13 @@ const contactUrl = whatsappUrl(site.contact.whatsapp, '¡Hola, Borguir Food!');
     <Logo tone="brand" />
     <div class="flex flex-col gap-1">
       <h2 class="font-display font-bold">Dónde estamos</h2>
-      <p class="text-sand">{site.address.label}</p>
+      <p class="text-sand">{business.address.label}</p>
     </div>
     <div class="flex flex-col gap-1">
       <h2 class="font-display font-bold">Horario</h2>
-      <p class="text-sand">Todos los días · {site.hours.label}</p>
+      <p class="text-sand">
+        {business.daysLabel} · {business.hoursLabel}
+      </p>
     </div>
     <div class="flex flex-col gap-1">
       <h2 class="font-display font-bold">Contacto</h2>

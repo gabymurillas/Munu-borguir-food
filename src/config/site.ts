@@ -1,6 +1,6 @@
 /**
- * Datos del negocio. Es la única fuente de verdad para contacto, horario y pagos:
- * los componentes nunca deben repetir estos valores a mano.
+ * Datos fijos del sitio. Horario, dirección, WhatsApp y Pago Móvil los edita el dueño en
+ * /admin: ver src/config/business.ts.
  */
 export const site = {
   name: 'Borguir Food',
@@ -11,35 +11,7 @@ export const site = {
   since: 2025,
   locale: 'es-VE',
   timeZone: 'America/Caracas',
-
-  address: {
-    street: 'Urb. Bella Vista',
-    locality: 'San Juan de los Morros',
-    region: 'Guárico',
-    country: 'VE',
-    label: 'Bellavista, San Juan de los Morros · urb. Bella Vista',
-  },
-
-  /** Horario diario en hora local (24 h). */
-  hours: {
-    opens: '18:30',
-    closes: '23:00',
-    label: '6:30 PM – 11 PM',
-  },
-
-  contact: {
-    /** Formato internacional sin "+" ni espacios, como lo espera wa.me. */
-    whatsapp: '584124406271',
-  },
-
-  payments: {
-    pagoMovil: {
-      bank: 'Banco de Venezuela',
-      bankCode: '0102',
-      phone: '04243344673',
-      idNumber: '8997068',
-    },
-  },
+  country: 'VE',
 
   exchangeRate: {
     endpoint: 'https://ve.dolarapi.com/v1/dolares/oficial',

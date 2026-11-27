@@ -42,10 +42,36 @@ export interface AdminTopping {
   position: number;
 }
 
+export interface AdminPromo {
+  kind: 'product' | 'category';
+  product_id: string | null;
+  category_id: string | null;
+  eyebrow: string;
+  title: string | null;
+}
+
+/** Fila de business_settings (horas como "HH:MM", días ISO 1 = lunes … 7 = domingo). */
+export interface AdminBusiness {
+  whatsapp: string;
+  opens: string;
+  closes: string;
+  open_days: number[];
+  address_label: string;
+  street: string;
+  locality: string;
+  region: string;
+  pm_bank: string;
+  pm_bank_code: string;
+  pm_phone: string;
+  pm_id_number: string;
+}
+
 export interface Catalog {
   categories: AdminCategory[];
   products: AdminProduct[];
   toppings: AdminTopping[];
+  promos: AdminPromo[];
+  business: AdminBusiness | null;
 }
 
 /** Datos para crear o reemplazar un producto completo (incluye sus variantes). */
@@ -89,11 +115,19 @@ const toNumber = (value: number | string | null): number | null =>
   value === null ? null : Number(value);
 
 export async function loadCatalog(): Promise<Catalog> {
-  const [categories, products, toppings] = await Promise.all([
+  const [categories, products, toppings, promos, business] = await Promise.all([
     run(supabase.from('categories').select('*').order('position').order('name')),
     run(supabase.from('products').select('*, product_variants(*)').order('position').order('name')),
     run(supabase.from('toppings').select('*').order('position').order('name')),
+    run(
+      supabase
+        .from('promos')
+        .select('kind, product_id, category_id, eyebrow, title')
+        .order('position'),
+    ),
+    run(supabase.from('business_settings').select('*').limit(1)),
   ]);
+  const businessRow = (business as AdminBusiness[])[0];
   return {
     categories: categories as AdminCategory[],
     products: (products as AdminProduct[]).map((p) => ({
@@ -104,7 +138,32 @@ export async function loadCatalog(): Promise<Catalog> {
         .sort((a, b) => a.position - b.position),
     })),
     toppings: (toppings as AdminTopping[]).map((t) => ({ ...t, price: Number(t.price) })),
+    promos: promos as AdminPromo[],
+    business: businessRow
+      ? {
+          ...businessRow,
+          opens: businessRow.opens.slice(0, 5),
+          closes: businessRow.closes.slice(0, 5),
+        }
+      : null,
   };
+}
+
+/** Guarda orden, cambios y eliminaciones de categorías en una sola transacción. */
+export async function saveCategories(
+  categories: AdminCategory[],
+  removedIds: string[],
+): Promise<void> {
+  await run(supabase.rpc('save_categories', { items: categories, removed: removedIds }));
+}
+
+/** Reemplaza la lista completa de promos (el orden del arreglo es el de los banners). */
+export async function savePromos(promos: AdminPromo[]): Promise<void> {
+  await run(supabase.rpc('save_promos', { items: promos }));
+}
+
+export async function saveBusiness(business: AdminBusiness): Promise<void> {
+  await run(supabase.from('business_settings').update(business).eq('id', true));
 }
 
 export type ProductPatch = { id: string } & Partial<

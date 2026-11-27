@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { business } from '@/config/business';
 import { site } from '@/config/site';
 import { isOpenAt } from '@/lib/hours';
 
@@ -10,7 +11,9 @@ export default function OpenStatus() {
 
   useEffect(() => {
     const update = () =>
-      setOpen(isOpenAt(new Date(), site.hours.opens, site.hours.closes, site.timeZone));
+      setOpen(
+        isOpenAt(new Date(), business.opens, business.closes, site.timeZone, business.openDays),
+      );
     update();
     const id = window.setInterval(update, CHECK_EVERY_MS);
     return () => window.clearInterval(id);
@@ -25,7 +28,7 @@ export default function OpenStatus() {
         />
       )}
       {open === null ? '' : open ? 'Abierto · ' : 'Cerrado · '}
-      {site.hours.label}
+      {business.hoursLabel}
     </span>
   );
 }

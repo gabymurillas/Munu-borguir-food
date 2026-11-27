@@ -6,6 +6,10 @@ import Toaster from './components/Toaster';
 import LoginPage, { NewPasswordPage } from './pages/LoginPage';
 import ProductEditor from './pages/ProductEditor';
 import ProductsPage from './pages/ProductsPage';
+import BusinessPage from './pages/BusinessPage';
+import CategoriesPage from './pages/CategoriesPage';
+import MorePage from './pages/MorePage';
+import PromosPage from './pages/PromosPage';
 import ToppingsPage from './pages/ToppingsPage';
 import { useRoute } from './router';
 import { showToast } from './state';
@@ -142,6 +146,18 @@ export default function AdminApp() {
           productId={route.id}
           onSaved={reload}
         />
+      ) : route.name === 'categories' ? (
+        <CategoriesPage
+          key={catalog.categories.map((c) => c.id).join()}
+          catalog={catalog}
+          onSaved={reload}
+        />
+      ) : route.name === 'promos' ? (
+        <PromosPage key={JSON.stringify(catalog.promos)} catalog={catalog} onSaved={reload} />
+      ) : route.name === 'business' ? (
+        <BusinessPage key={JSON.stringify(catalog.business)} catalog={catalog} onSaved={reload} />
+      ) : route.name === 'more' ? (
+        <MorePage email={auth.session.user.email ?? ''} />
       ) : route.name === 'toppings' ? (
         <ToppingsPage
           key={catalog.toppings.map((t) => t.id).join()}

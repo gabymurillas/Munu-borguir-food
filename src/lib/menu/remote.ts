@@ -1,3 +1,4 @@
+import type { Business } from '@/lib/business/schema';
 import type { MenuInput } from './schema';
 
 /**
@@ -136,4 +137,65 @@ export async function fetchMenuFromSupabase(
   ]);
 
   return mapRowsToMenu({ categories, products, toppings, promos });
+}
+
+interface BusinessRow {
+  whatsapp: string;
+  opens: string;
+  closes: string;
+  open_days: number[];
+  address_label: string;
+  street: string;
+  locality: string;
+  region: string;
+  pm_bank: string;
+  pm_bank_code: string;
+  pm_phone: string;
+  pm_id_number: string;
+}
+
+/** Postgres devuelve `time` como "18:30:00": se recorta a "18:30". */
+const hhmm = (value: string): string => value.slice(0, 5);
+
+export function mapBusinessRow(row: BusinessRow): Business {
+  return {
+    whatsapp: row.whatsapp,
+    opens: hhmm(row.opens),
+    closes: hhmm(row.closes),
+    openDays: [...row.open_days].sort((a, b) => a - b),
+    address: {
+      label: row.address_label,
+      street: row.street,
+      locality: row.locality,
+      region: row.region,
+    },
+    pagoMovil: {
+      bank: row.pm_bank,
+      bankCode: row.pm_bank_code,
+      phone: row.pm_phone,
+      idNumber: row.pm_id_number,
+    },
+  };
+}
+
+export async function fetchBusinessFromSupabase(
+  url: string,
+  anonKey: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<Business> {
+  const response = await fetchImpl(
+    `${url.replace(/\/$/, '')}/rest/v1/business_settings?select=*&limit=1`,
+    {
+      headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+    },
+  );
+  if (!response.ok) {
+    throw new Error(
+      `Supabase respondió ${response.status} al leer "business_settings": ${await response.text()}`,
+    );
+  }
+  const [row] = (await response.json()) as BusinessRow[];
+  if (!row)
+    throw new Error('La tabla business_settings está vacía: ejecuta la migración de la fase 2.');
+  return mapBusinessRow(row);
 }

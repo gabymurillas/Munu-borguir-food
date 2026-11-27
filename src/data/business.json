@@ -1,0 +1,18 @@
+{
+  "whatsapp": "584124406271",
+  "opens": "18:30",
+  "closes": "23:00",
+  "openDays": [1, 2, 3, 4, 5, 6, 7],
+  "address": {
+    "label": "Bellavista, San Juan de los Morros · urb. Bella Vista",
+    "street": "Urb. Bella Vista",
+    "locality": "San Juan de los Morros",
+    "region": "Guárico"
+  },
+  "pagoMovil": {
+    "bank": "Banco de Venezuela",
+    "bankCode": "0102",
+    "phone": "04243344673",
+    "idNumber": "8997068"
+  }
+}

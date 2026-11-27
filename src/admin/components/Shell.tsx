@@ -6,14 +6,56 @@ import type { Route } from '../router';
 import { $publish, refreshPublishInfo, retryPublish } from '../state';
 import { supabase } from '../supabase';
 
-const NAV: { href: string; label: string; match: Route['name'][]; icon: string }[] = [
-  {
-    href: '#/productos',
-    label: 'Productos',
-    match: ['products', 'product'],
-    icon: 'M4 6h16M4 12h16M4 18h10',
-  },
-  { href: '#/toppings', label: 'Toppings', match: ['toppings'], icon: 'M12 3v18M3 12h18' },
+interface NavItem {
+  href: string;
+  label: string;
+  match: Route['name'][];
+  icon: string;
+}
+
+const ICONS = {
+  products: 'M4 6h16M4 12h16M4 18h10',
+  categories: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  toppings: 'M12 3v18M3 12h18',
+  promos: 'M20 12v8H4v-8M2 7h20v5H2zM12 22V7',
+  business: 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+};
+
+const products: NavItem = {
+  href: '#/productos',
+  label: 'Productos',
+  match: ['products', 'product'],
+  icon: ICONS.products,
+};
+const categories: NavItem = {
+  href: '#/categorias',
+  label: 'Categorías',
+  match: ['categories'],
+  icon: ICONS.categories,
+};
+const toppings: NavItem = {
+  href: '#/toppings',
+  label: 'Toppings',
+  match: ['toppings'],
+  icon: ICONS.toppings,
+};
+
+/** Escritorio: todas las secciones en el menú lateral. */
+const NAV: NavItem[] = [
+  products,
+  categories,
+  toppings,
+  { href: '#/promos', label: 'Promos', match: ['promos'], icon: ICONS.promos },
+  { href: '#/negocio', label: 'Datos del negocio', match: ['business'], icon: ICONS.business },
+];
+
+/** Celular: lo de uso diario abajo; el resto (y cerrar sesión) dentro de "Más". */
+const MOBILE_NAV: NavItem[] = [
+  products,
+  toppings,
+  categories,
+  { href: '#/mas', label: 'Más', match: ['more', 'promos', 'business'], icon: ICONS.more },
 ];
 
 function NavIcon({ d }: { d: string }) {
@@ -148,9 +190,9 @@ export default function Shell({
       {/* Móvil: navegación inferior */}
       <nav
         aria-label="Secciones del panel"
-        class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+        class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        {NAV.map((item) => {
+        {MOBILE_NAV.map((item) => {
           const active = item.match.includes(route.name);
           return (
             <a
@@ -164,14 +206,6 @@ export default function Shell({
             </a>
           );
         })}
-        <button
-          type="button"
-          onClick={signOut}
-          class="flex flex-col items-center gap-0.5 py-2.5 text-[0.6875rem] font-medium text-ink-muted"
-        >
-          <NavIcon d="M15 4h4v16h-4M10 17l5-5-5-5M15 12H3" />
-          Salir
-        </button>
       </nav>
     </div>
   );
