@@ -12,7 +12,7 @@ export default function CartBar() {
   return (
     <div class="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <a
-        href="/pedido"
+        href="/pedido/"
         class="mx-auto flex h-14 max-w-xl items-center justify-between rounded-2xl bg-ink px-4 text-white shadow-lift"
       >
         <span class="flex items-center gap-2.5 text-sm font-bold">

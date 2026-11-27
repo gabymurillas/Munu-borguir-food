@@ -8,7 +8,7 @@ export default function CartButton() {
 
   return (
     <a
-      href="/pedido"
+      href="/pedido/"
       aria-label={`Ver mi pedido, ${label}`}
       class="relative grid size-11 place-items-center rounded-full bg-white text-ink shadow-sm transition-transform hover:scale-105"
     >

@@ -53,7 +53,7 @@ export default function CartSummary() {
             <Price cents={total} class="text-2xl" withSecondary />
           </div>
           <a
-            href="/pedido"
+            href="/pedido/"
             class="grid h-13 place-items-center rounded-xl bg-success font-bold text-white hover:brightness-110"
           >
             Continuar al pedido
