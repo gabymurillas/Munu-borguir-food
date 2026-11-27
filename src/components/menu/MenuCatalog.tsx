@@ -57,7 +57,7 @@ export default function MenuCatalog() {
           <h2 id="mas-pedidos" class="font-display text-xl font-extrabold md:text-2xl">
             Los más pedidos
           </h2>
-          <div class="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
+          <div class="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-4 md:overflow-visible md:px-0">
             {featured.map((product) => (
               <div key={product.id} class="w-40 shrink-0 snap-start md:w-auto">
                 <ProductCard product={product} compact />

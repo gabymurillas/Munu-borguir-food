@@ -26,12 +26,14 @@ export default function Price({ cents, class: className, withSecondary = false, 
 
   return (
     <span class="inline-flex flex-col leading-tight">
-      <span class={`font-display font-extrabold tabular-nums ${className ?? ''}`}>
+      <span class={`font-display font-extrabold whitespace-nowrap tabular-nums ${className ?? ''}`}>
         {prefix && <span class="mr-1 text-[0.8em] font-semibold">{prefix}</span>}
         {formatMoney(cents, currency, rate)}
       </span>
       {withSecondary && secondary && (
-        <span class="text-xs font-medium text-ink-muted tabular-nums">{secondary}</span>
+        <span class="text-xs font-medium whitespace-nowrap text-ink-muted tabular-nums">
+          {secondary}
+        </span>
       )}
     </span>
   );

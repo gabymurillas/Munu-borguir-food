@@ -16,7 +16,7 @@ const { tone = 'ink' } = Astro.props;
 >
   <span
     class:list={[
-      'grid size-11 place-items-center rounded-full md:size-12',
+      'grid size-10 place-items-center rounded-full md:size-12',
       tone === 'ink' ? 'bg-ink text-brand' : 'bg-brand text-ink',
     ]}
   >
@@ -25,7 +25,7 @@ const { tone = 'ink' } = Astro.props;
   <span class="flex flex-col leading-none">
     <span
       class:list={[
-        'font-logo text-[1.75rem] tracking-wide md:text-[2rem]',
+        'font-logo text-[1.5rem] tracking-wide sm:text-[1.75rem] md:text-[2rem]',
         tone === 'ink' ? 'text-ink' : 'text-brand',
       ]}
     >
