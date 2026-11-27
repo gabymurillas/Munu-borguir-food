@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Patrón repetible de la marca. Se usa como máscara CSS: el color y la opacidad se
+       definen en CSS (ver .food-pattern en global.css). Trazos = src/components/icons/FoodIcon.tsx -->
+  <defs>
+    <symbol id="burger" viewBox="0 0 48 48"><path d="M8 22c0-8 7-13 16-13s16 5 16 13z"/><path d="M18 14.5l1 1M24 13v1.5M30 14.5l-1 1"/><path d="M6 26c2 2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0 4-2 6 0 4 2 6 0"/><path d="M8 30h32a2 2 0 0 1 0 4H8a2 2 0 0 1 0-4z"/><path d="M9 37h30c0 3-2 5-5 5H14c-3 0-5-2-5-5z"/></symbol>
+    <symbol id="hotdog" viewBox="0 0 48 48"><path d="M6 22c0-5 4-7 8-7h20c4 0 8 2 8 7v4c0 5-4 7-8 7H14c-4 0-8-2-8-7z"/><path d="M4 24c0-3 2-4 4-4h32c2 0 4 1 4 4s-2 4-4 4H8c-2 0-4-1-4-4z"/><path d="M12 24l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2"/></symbol>
+    <symbol id="fries" viewBox="0 0 48 48"><path d="M16 20l-1-12M20 20V6M24 20V5M28 20V6M32 20l1-12"/><path d="M12 20h24l-3 22H15z"/><path d="M12 20c4 3 20 3 24 0"/></symbol>
+    <symbol id="drink" viewBox="0 0 48 48"><path d="M13 14h22l-3 28H16z"/><path d="M11 10h26v4H11z"/><path d="M24 10l3-7h6"/><path d="M14.5 24h19"/></symbol>
+  </defs>
+  <use href="#burger" x="14" y="10" width="58" height="58" transform="rotate(-8 43 39)"/>
+  <use href="#fries" x="150" y="14" width="46" height="46" transform="rotate(10 173 37)"/>
+  <use href="#hotdog" x="86" y="84" width="64" height="64" transform="rotate(-24 118 116)"/>
+  <use href="#drink" x="18" y="160" width="48" height="48" transform="rotate(6 42 184)"/>
+  <use href="#burger" x="176" y="150" width="40" height="40" transform="rotate(12 196 170)"/>
+  <use href="#drink" x="198" y="88" width="28" height="28" transform="rotate(-10 212 102)"/>
+  <use href="#fries" x="104" y="186" width="34" height="34" transform="rotate(-6 121 203)"/>
+  <use href="#hotdog" x="90" y="16" width="36" height="36" transform="rotate(18 108 34)"/>
+</svg>

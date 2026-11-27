@@ -1,0 +1,32 @@
+---
+import { site } from '@/config/site';
+import { whatsappUrl } from '@/lib/order';
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+const contactUrl = whatsappUrl(site.contact.whatsapp, '¡Hola, Borguir Food!');
+---
+
+<footer class="bg-ink text-white">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm sm:grid-cols-2 md:px-6 lg:grid-cols-4">
+    <Logo tone="brand" />
+    <div class="flex flex-col gap-1">
+      <h2 class="font-display font-bold">Dónde estamos</h2>
+      <p class="text-sand">{site.address.label}</p>
+    </div>
+    <div class="flex flex-col gap-1">
+      <h2 class="font-display font-bold">Horario</h2>
+      <p class="text-sand">Todos los días · {site.hours.label}</p>
+    </div>
+    <div class="flex flex-col gap-1">
+      <h2 class="font-display font-bold">Contacto</h2>
+      <a href={contactUrl} class="font-semibold text-brand hover:underline" rel="noopener">
+        Escríbenos por WhatsApp
+      </a>
+    </div>
+  </div>
+  <p class="border-t border-white/10 py-4 text-center text-xs text-sand">
+    © {year} {site.name}. Precios de referencia en USD; el monto en Bs. usa la tasa oficial BCV del
+    día.
+  </p>
+</footer>

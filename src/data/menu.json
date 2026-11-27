@@ -1,0 +1,293 @@
+{
+  "categories": [
+    {
+      "id": "hamburguesas",
+      "name": "Hamburguesas",
+      "description": "Todas con papitas, salsas tradicionales y salsa de la casa.",
+      "icon": "burger",
+      "allowToppings": true
+    },
+    {
+      "id": "perros",
+      "name": "Perros",
+      "description": "Con salchicha winner y salsa de la casa.",
+      "icon": "hotdog",
+      "allowToppings": true
+    },
+    {
+      "id": "terneritos",
+      "name": "Terneritos",
+      "icon": "hotdog",
+      "allowToppings": true
+    },
+    {
+      "id": "combos",
+      "name": "Combos Borguir's",
+      "description": "Con refresco de 400 ml.",
+      "icon": "combo"
+    },
+    {
+      "id": "combos-perros",
+      "name": "Combo perros",
+      "description": "Con refresco de 400 ml.",
+      "icon": "hotdog"
+    },
+    {
+      "id": "combos-hamburguesas",
+      "name": "Combo hamburguesas",
+      "description": "Con refresco de 400 ml.",
+      "icon": "combo"
+    },
+    {
+      "id": "combos-fries",
+      "name": "Combos fries",
+      "description": "Tu Borguir favorita con papas fritas.",
+      "icon": "fries"
+    },
+    {
+      "id": "papas",
+      "name": "Papas fritas",
+      "icon": "fries"
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "icon": "drink"
+    }
+  ],
+
+  "toppings": [
+    { "id": "cebolla-caramelizada", "name": "Cebolla caramelizada", "price": 0.3 },
+    { "id": "pepinillos", "name": "Pepinillos", "price": 0.3 },
+    { "id": "queso-amarillo", "name": "Queso amarillo", "price": 0.4 },
+    { "id": "tocineta", "name": "Tocineta", "price": 0.4 },
+    { "id": "queso-americano", "name": "Queso americano", "price": 0.45 }
+  ],
+
+  "products": [
+    {
+      "id": "borguir-clasica",
+      "categoryId": "hamburguesas",
+      "name": "Borguir Clásica",
+      "description": "Carne, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "price": 2.8
+    },
+    {
+      "id": "borguir-chicken",
+      "categoryId": "hamburguesas",
+      "name": "Borguir Chicken",
+      "description": "Pollo, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "price": 3.2
+    },
+    {
+      "id": "mc-borguir",
+      "categoryId": "hamburguesas",
+      "name": "MC Borguir",
+      "description": "Carne, queso americano, lechuga, cebolla caramelizada o cruda, papitas, salsas tradicionales y salsa de la casa.",
+      "price": 3.5,
+      "featured": true,
+      "badge": "Top"
+    },
+    {
+      "id": "especial-proteica",
+      "categoryId": "hamburguesas",
+      "name": "Especial Proteica",
+      "description": "Carne, huevo, tocineta, queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "price": 5.2
+    },
+    {
+      "id": "chicken-s",
+      "categoryId": "hamburguesas",
+      "name": "Chicken (S)",
+      "description": "Pollo, huevo, tocineta, queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "price": 5.65
+    },
+    {
+      "id": "borguir-doble",
+      "categoryId": "hamburguesas",
+      "name": "Borguir Doble",
+      "description": "Doble carne, huevo, tocineta, doble queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "price": 7.2,
+      "featured": true
+    },
+    {
+      "id": "borguir-mixta",
+      "categoryId": "hamburguesas",
+      "name": "Borguir Mixta",
+      "description": "Carne, pollo, huevo, tocineta, doble queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "price": 7.8
+    },
+
+    {
+      "id": "perro-normal",
+      "categoryId": "perros",
+      "name": "Perro Normal",
+      "description": "Salchicha winner, cebolla, ensalada, papitas, queso y salsa de la casa.",
+      "variants": [
+        { "id": "x1", "label": "1 perro", "price": 1.4 },
+        { "id": "x2", "label": "2 perros", "price": 2.8 }
+      ]
+    },
+    {
+      "id": "perro-especial",
+      "categoryId": "perros",
+      "name": "Perro Especial",
+      "description": "Salchicha winner, tocineta, jamón, queso amarillo, cebolla, ensalada, papitas y salsa de la casa.",
+      "variants": [
+        { "id": "x1", "label": "1 perro", "price": 2.5 },
+        { "id": "x2", "label": "2 perros", "price": 5.0 }
+      ],
+      "featured": true
+    },
+
+    {
+      "id": "ternerito-mixto",
+      "categoryId": "terneritos",
+      "name": "Ternerito Mixto",
+      "description": "Carne, pollo, ensalada de lechuga y tomate, papitas, queso amarillo, jamón, tocineta, salsas tradicionales y salsa de la casa.",
+      "price": 3.9,
+      "featured": true
+    },
+
+    {
+      "id": "combo-1",
+      "categoryId": "combos",
+      "name": "Combo 1",
+      "description": "1 perro normal + 1 perro especial + refresco de 400 ml.",
+      "price": 4.55
+    },
+    {
+      "id": "combo-2",
+      "categoryId": "combos",
+      "name": "Combo 2",
+      "description": "1 perro normal + 1 hamburguesa normal + refresco de 400 ml.",
+      "price": 4.85
+    },
+
+    {
+      "id": "combo-2-perros-normales",
+      "categoryId": "combos-perros",
+      "name": "2 Perros normales + refresco",
+      "description": "2 perros normales + refresco de 400 ml.",
+      "price": 3.4
+    },
+    {
+      "id": "combo-2-perros-especiales",
+      "categoryId": "combos-perros",
+      "name": "2 Perros especiales + refresco",
+      "description": "2 perros especiales + refresco de 400 ml.",
+      "price": 5.45
+    },
+
+    {
+      "id": "combo-clasica-refresco",
+      "categoryId": "combos-hamburguesas",
+      "name": "Borguir Clásica + refresco",
+      "price": 3.4
+    },
+    {
+      "id": "combo-chicken-refresco",
+      "categoryId": "combos-hamburguesas",
+      "name": "Borguir Chicken + refresco",
+      "price": 3.85
+    },
+    {
+      "id": "combo-mc-refresco",
+      "categoryId": "combos-hamburguesas",
+      "name": "MC Borguir + refresco",
+      "price": 3.85
+    },
+    {
+      "id": "combo-proteica-refresco",
+      "categoryId": "combos-hamburguesas",
+      "name": "Borguir Proteica + refresco",
+      "price": 5.75
+    },
+    {
+      "id": "combo-special-chicken-refresco",
+      "categoryId": "combos-hamburguesas",
+      "name": "Special Chicken + refresco",
+      "price": 6.15
+    },
+    {
+      "id": "combo-doble-refresco",
+      "categoryId": "combos-hamburguesas",
+      "name": "Borguir Doble + refresco",
+      "price": 7.5
+    },
+    {
+      "id": "combo-mixta-refresco",
+      "categoryId": "combos-hamburguesas",
+      "name": "Borguir Mixta + refresco",
+      "price": 8.2
+    },
+
+    {
+      "id": "combo-clasica-papas",
+      "categoryId": "combos-fries",
+      "name": "Borguir Clásica + papas",
+      "price": 3.8
+    },
+    {
+      "id": "combo-chicken-papas",
+      "categoryId": "combos-fries",
+      "name": "Borguir Chicken + papas",
+      "price": 4.2
+    },
+    {
+      "id": "combo-mc-papas",
+      "categoryId": "combos-fries",
+      "name": "MC Borguir + papas",
+      "price": 4.5
+    },
+    {
+      "id": "combo-proteica-papas",
+      "categoryId": "combos-fries",
+      "name": "Borguir Proteica + papas",
+      "price": 6.25
+    },
+    {
+      "id": "combo-special-chicken-papas",
+      "categoryId": "combos-fries",
+      "name": "Special Chicken + papas",
+      "price": 6.65
+    },
+    {
+      "id": "combo-doble-papas",
+      "categoryId": "combos-fries",
+      "name": "Borguir Doble + papas",
+      "price": 8.2
+    },
+    {
+      "id": "combo-mixta-papas",
+      "categoryId": "combos-fries",
+      "name": "Borguir Mixta + papas",
+      "price": 8.8
+    },
+
+    {
+      "id": "papas-fritas",
+      "categoryId": "papas",
+      "name": "Papas fritas",
+      "variants": [
+        { "id": "media", "label": "½ ración", "price": 2.5 },
+        { "id": "racion", "label": "Ración", "price": 4.5 }
+      ]
+    },
+
+    { "id": "glup-400", "categoryId": "bebidas", "name": "Glup 400 ml", "price": 0.7 },
+    { "id": "glup-1l", "categoryId": "bebidas", "name": "Glup 1 litro", "price": 0.9 },
+    { "id": "pepsi-golden", "categoryId": "bebidas", "name": "Pepsi / Golden", "price": 1.2 }
+  ],
+
+  "promos": [
+    { "kind": "product", "productId": "combo-2", "eyebrow": "Combos Borguir's" },
+    { "kind": "product", "productId": "combo-1", "eyebrow": "Combo 1" },
+    {
+      "kind": "category",
+      "categoryId": "combos-fries",
+      "eyebrow": "Combos fries",
+      "title": "Tu Borguir favorita con papas"
+    }
+  ]
+}

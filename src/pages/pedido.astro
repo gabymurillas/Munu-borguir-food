@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import CheckoutForm from '@/components/checkout/CheckoutForm';
+import UiIcon from '@/components/icons/UiIcon';
+---
+
+<BaseLayout title="Tu pedido" noindex>
+  <SiteHeader />
+
+  <main id="contenido" class="mx-auto flex max-w-6xl flex-col gap-5 px-4 pt-5 pb-10 md:px-6">
+    <div class="flex items-center gap-2">
+      <a
+        href="/"
+        aria-label="Volver al menú"
+        class="-ml-2 grid size-11 place-items-center rounded-full hover:bg-cream-deep"
+      >
+        <UiIcon name="back" size={22} />
+      </a>
+      <h1 class="font-display text-2xl font-extrabold md:text-3xl">Tu pedido</h1>
+    </div>
+
+    <CheckoutForm client:load />
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

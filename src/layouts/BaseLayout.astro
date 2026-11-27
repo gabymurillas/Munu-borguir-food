@@ -1,0 +1,74 @@
+---
+import '@/styles/global.css';
+import { site } from '@/config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Excluye la página de buscadores (ej. checkout). */
+  noindex?: boolean;
+}
+
+const { title, description = site.description, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · Menú`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const [opensH, opensM] = site.hours.opens.split(':');
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FastFoodRestaurant',
+  name: site.name,
+  url: Astro.site?.href,
+  servesCuisine: ['Hamburguesas', 'Perros calientes', 'Comida rápida'],
+  priceRange: '$',
+  telephone: `+${site.contact.whatsapp}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    addressCountry: site.address.country,
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: `${opensH}:${opensM}`,
+    closes: site.hours.closes,
+  },
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta name="theme-color" content="#f5b400" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_VE" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="food-pattern food-pattern-fixed min-h-dvh" style="--pattern-opacity: 0.045">
+    <a
+      href="#contenido"
+      class="sr-only z-50 rounded-lg bg-ink px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Saltar al menú
+    </a>
+    <slot />
+  </body>
+</html>

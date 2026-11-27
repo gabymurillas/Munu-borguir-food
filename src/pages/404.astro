@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import FoodIcon from '@/components/icons/FoodIcon';
+---
+
+<BaseLayout title="Página no encontrada" noindex>
+  <SiteHeader />
+  <main
+    id="contenido"
+    class="mx-auto flex max-w-md flex-col items-center gap-4 px-4 py-20 text-center"
+  >
+    <FoodIcon name="fries" size={72} strokeWidth={1.5} class="text-ink-muted" />
+    <h1 class="font-display text-3xl font-extrabold">Esta página se nos quemó</h1>
+    <p class="text-ink-muted">No encontramos lo que buscas, pero el menú sigue caliente.</p>
+    <a href="/" class="grid h-12 place-items-center rounded-xl bg-ink px-6 font-bold text-white">
+      Ir al menú
+    </a>
+  </main>
+</BaseLayout>

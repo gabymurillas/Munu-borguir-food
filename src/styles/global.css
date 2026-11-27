@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/archivo';
+@import '@fontsource/bebas-neue';
+
+/* Tokens de marca (tomados del menú impreso). Tailwind genera utilidades a partir de ellos:
+   bg-brand, text-ink, border-line, font-display, etc. */
+@theme {
+  --color-brand: #f5b400;
+  --color-brand-strong: #e0a300;
+  --color-ink: #4a1e0e;
+  --color-ink-soft: #5a2a16;
+  --color-ink-muted: #7a5442;
+  --color-cream: #f7f0e1;
+  --color-cream-deep: #efe3cb;
+  --color-line: #e8dcc4;
+  --color-sand: #f3d9a6;
+  --color-success: #137a3a;
+  --color-danger: #b42318;
+
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-logo: 'Bebas Neue', Impact, sans-serif;
+
+  --shadow-lift: 0 10px 24px -8px rgb(74 30 14 / 0.25);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 8rem;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-ink;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Patrón de íconos de comida como máscara: color y opacidad configurables por variables.
+     Uso: class="food-pattern" style="--pattern-color: …; --pattern-opacity: .1" */
+  .food-pattern {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .food-pattern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--pattern-color, var(--color-ink));
+    opacity: var(--pattern-opacity, 0.12);
+    -webkit-mask: url('../assets/patterns/food-pattern.svg') 0 0 / var(--pattern-size, 240px) repeat;
+    mask: url('../assets/patterns/food-pattern.svg') 0 0 / var(--pattern-size, 240px) repeat;
+  }
+
+  .food-pattern-fixed::before {
+    position: fixed;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

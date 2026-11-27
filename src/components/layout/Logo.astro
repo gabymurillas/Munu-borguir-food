@@ -1,0 +1,43 @@
+---
+import { site } from '@/config/site';
+import FoodIcon from '@/components/icons/FoodIcon';
+
+interface Props {
+  tone?: 'ink' | 'brand';
+}
+
+const { tone = 'ink' } = Astro.props;
+---
+
+<a
+  href="/"
+  class="flex shrink-0 items-center gap-2.5 no-underline"
+  aria-label={`${site.name}, inicio`}
+>
+  <span
+    class:list={[
+      'grid size-11 place-items-center rounded-full md:size-12',
+      tone === 'ink' ? 'bg-ink text-brand' : 'bg-brand text-ink',
+    ]}
+  >
+    <FoodIcon name="burger" size={28} strokeWidth={2.6} />
+  </span>
+  <span class="flex flex-col leading-none">
+    <span
+      class:list={[
+        'font-logo text-[1.75rem] tracking-wide md:text-[2rem]',
+        tone === 'ink' ? 'text-ink' : 'text-brand',
+      ]}
+    >
+      BORGUIR FOOD
+    </span>
+    <span
+      class:list={[
+        'text-[0.625rem] font-semibold tracking-[0.2em] uppercase',
+        tone === 'ink' ? 'text-ink' : 'text-sand',
+      ]}
+    >
+      Since {site.since}
+    </span>
+  </span>
+</a>
