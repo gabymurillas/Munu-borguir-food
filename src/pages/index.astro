@@ -8,12 +8,7 @@ import MenuCatalog from '@/components/menu/MenuCatalog';
 import ProductSheet from '@/components/menu/ProductSheet';
 import CartBar from '@/components/cart/CartBar';
 import CartSummary from '@/components/cart/CartSummary';
-import rawMenu from '@/data/menu.json';
-import { assertValidMenu } from '@/lib/menu/schema';
 import { menu } from '@/lib/menu/catalog';
-
-// Falla el build con un mensaje claro si alguien rompe src/data/menu.json.
-assertValidMenu(rawMenu);
 
 const categories = menu.categories.map(({ id, name }) => ({ id, name }));
 ---

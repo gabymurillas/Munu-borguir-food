@@ -1,0 +1,623 @@
+{
+  "categories": [
+    {
+      "id": "hamburguesas",
+      "name": "Hamburguesas",
+      "description": "Todas con papitas, salsas tradicionales y salsa de la casa.",
+      "icon": "burger",
+      "layout": "grid",
+      "allow_toppings": true,
+      "visible": true,
+      "position": 0
+    },
+    {
+      "id": "perros",
+      "name": "Perros",
+      "description": "Con salchicha winner y salsa de la casa.",
+      "icon": "hotdog",
+      "layout": "grid",
+      "allow_toppings": true,
+      "visible": true,
+      "position": 1
+    },
+    {
+      "id": "terneritos",
+      "name": "Terneritos",
+      "description": null,
+      "icon": "hotdog",
+      "layout": "grid",
+      "allow_toppings": true,
+      "visible": true,
+      "position": 2
+    },
+    {
+      "id": "combos",
+      "name": "Combos Borguir's",
+      "description": "Con refresco de 400 ml.",
+      "icon": "combo",
+      "layout": "list",
+      "allow_toppings": false,
+      "visible": true,
+      "position": 3
+    },
+    {
+      "id": "combos-perros",
+      "name": "Combo perros",
+      "description": "Con refresco de 400 ml.",
+      "icon": "hotdog",
+      "layout": "list",
+      "allow_toppings": false,
+      "visible": true,
+      "position": 4
+    },
+    {
+      "id": "combos-hamburguesas",
+      "name": "Combo hamburguesas",
+      "description": "Con refresco de 400 ml.",
+      "icon": "combo",
+      "layout": "list",
+      "allow_toppings": false,
+      "visible": true,
+      "position": 5
+    },
+    {
+      "id": "combos-fries",
+      "name": "Combos fries",
+      "description": "Tu Borguir favorita con papas fritas.",
+      "icon": "fries",
+      "layout": "list",
+      "allow_toppings": false,
+      "visible": true,
+      "position": 6
+    },
+    {
+      "id": "papas",
+      "name": "Papas fritas",
+      "description": null,
+      "icon": "fries",
+      "layout": "grid",
+      "allow_toppings": false,
+      "visible": true,
+      "position": 7
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "description": null,
+      "icon": "drink",
+      "layout": "list",
+      "allow_toppings": false,
+      "visible": true,
+      "position": 8
+    }
+  ],
+  "products": [
+    {
+      "id": "borguir-clasica",
+      "category_id": "hamburguesas",
+      "name": "Borguir Clásica",
+      "description": "Carne, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "image_url": null,
+      "price": 2.8,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 0,
+      "product_variants": []
+    },
+    {
+      "id": "borguir-chicken",
+      "category_id": "hamburguesas",
+      "name": "Borguir Chicken",
+      "description": "Pollo, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "image_url": null,
+      "price": 3.2,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 1,
+      "product_variants": []
+    },
+    {
+      "id": "mc-borguir",
+      "category_id": "hamburguesas",
+      "name": "MC Borguir",
+      "description": "Carne, queso americano, lechuga, cebolla caramelizada o cruda, papitas, salsas tradicionales y salsa de la casa.",
+      "image_url": null,
+      "price": 3.5,
+      "featured": true,
+      "badge": "Top",
+      "available": true,
+      "position": 2,
+      "product_variants": []
+    },
+    {
+      "id": "especial-proteica",
+      "category_id": "hamburguesas",
+      "name": "Especial Proteica",
+      "description": "Carne, huevo, tocineta, queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "image_url": null,
+      "price": 5.2,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 3,
+      "product_variants": []
+    },
+    {
+      "id": "chicken-s",
+      "category_id": "hamburguesas",
+      "name": "Chicken (S)",
+      "description": "Pollo, huevo, tocineta, queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "image_url": null,
+      "price": 5.65,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 4,
+      "product_variants": []
+    },
+    {
+      "id": "borguir-doble",
+      "category_id": "hamburguesas",
+      "name": "Borguir Doble",
+      "description": "Doble carne, huevo, tocineta, doble queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "image_url": null,
+      "price": 7.2,
+      "featured": true,
+      "badge": null,
+      "available": true,
+      "position": 5,
+      "product_variants": []
+    },
+    {
+      "id": "borguir-mixta",
+      "category_id": "hamburguesas",
+      "name": "Borguir Mixta",
+      "description": "Carne, pollo, huevo, tocineta, doble queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
+      "image_url": null,
+      "price": 7.8,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 6,
+      "product_variants": []
+    },
+    {
+      "id": "perro-normal",
+      "category_id": "perros",
+      "name": "Perro Normal",
+      "description": "Salchicha winner, cebolla, ensalada, papitas, queso y salsa de la casa.",
+      "image_url": null,
+      "price": null,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 7,
+      "product_variants": [
+        {
+          "product_id": "perro-normal",
+          "id": "x1",
+          "label": "1 perro",
+          "price": 1.4,
+          "position": 0
+        },
+        {
+          "product_id": "perro-normal",
+          "id": "x2",
+          "label": "2 perros",
+          "price": 2.8,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": "perro-especial",
+      "category_id": "perros",
+      "name": "Perro Especial",
+      "description": "Salchicha winner, tocineta, jamón, queso amarillo, cebolla, ensalada, papitas y salsa de la casa.",
+      "image_url": null,
+      "price": null,
+      "featured": true,
+      "badge": null,
+      "available": true,
+      "position": 8,
+      "product_variants": [
+        {
+          "product_id": "perro-especial",
+          "id": "x1",
+          "label": "1 perro",
+          "price": 2.5,
+          "position": 0
+        },
+        {
+          "product_id": "perro-especial",
+          "id": "x2",
+          "label": "2 perros",
+          "price": 5.0,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": "ternerito-mixto",
+      "category_id": "terneritos",
+      "name": "Ternerito Mixto",
+      "description": "Carne, pollo, ensalada de lechuga y tomate, papitas, queso amarillo, jamón, tocineta, salsas tradicionales y salsa de la casa.",
+      "image_url": null,
+      "price": 3.9,
+      "featured": true,
+      "badge": null,
+      "available": true,
+      "position": 9,
+      "product_variants": []
+    },
+    {
+      "id": "combo-1",
+      "category_id": "combos",
+      "name": "Combo 1",
+      "description": "1 perro normal + 1 perro especial + refresco de 400 ml.",
+      "image_url": null,
+      "price": 4.55,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 10,
+      "product_variants": []
+    },
+    {
+      "id": "combo-2",
+      "category_id": "combos",
+      "name": "Combo 2",
+      "description": "1 perro normal + 1 hamburguesa normal + refresco de 400 ml.",
+      "image_url": null,
+      "price": 4.85,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 11,
+      "product_variants": []
+    },
+    {
+      "id": "combo-2-perros-normales",
+      "category_id": "combos-perros",
+      "name": "2 Perros normales + refresco",
+      "description": "2 perros normales + refresco de 400 ml.",
+      "image_url": null,
+      "price": 3.4,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 12,
+      "product_variants": []
+    },
+    {
+      "id": "combo-2-perros-especiales",
+      "category_id": "combos-perros",
+      "name": "2 Perros especiales + refresco",
+      "description": "2 perros especiales + refresco de 400 ml.",
+      "image_url": null,
+      "price": 5.45,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 13,
+      "product_variants": []
+    },
+    {
+      "id": "combo-clasica-refresco",
+      "category_id": "combos-hamburguesas",
+      "name": "Borguir Clásica + refresco",
+      "description": null,
+      "image_url": null,
+      "price": 3.4,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 14,
+      "product_variants": []
+    },
+    {
+      "id": "combo-chicken-refresco",
+      "category_id": "combos-hamburguesas",
+      "name": "Borguir Chicken + refresco",
+      "description": null,
+      "image_url": null,
+      "price": 3.85,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 15,
+      "product_variants": []
+    },
+    {
+      "id": "combo-mc-refresco",
+      "category_id": "combos-hamburguesas",
+      "name": "MC Borguir + refresco",
+      "description": null,
+      "image_url": null,
+      "price": 3.85,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 16,
+      "product_variants": []
+    },
+    {
+      "id": "combo-proteica-refresco",
+      "category_id": "combos-hamburguesas",
+      "name": "Borguir Proteica + refresco",
+      "description": null,
+      "image_url": null,
+      "price": 5.75,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 17,
+      "product_variants": []
+    },
+    {
+      "id": "combo-special-chicken-refresco",
+      "category_id": "combos-hamburguesas",
+      "name": "Special Chicken + refresco",
+      "description": null,
+      "image_url": null,
+      "price": 6.15,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 18,
+      "product_variants": []
+    },
+    {
+      "id": "combo-doble-refresco",
+      "category_id": "combos-hamburguesas",
+      "name": "Borguir Doble + refresco",
+      "description": null,
+      "image_url": null,
+      "price": 7.5,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 19,
+      "product_variants": []
+    },
+    {
+      "id": "combo-mixta-refresco",
+      "category_id": "combos-hamburguesas",
+      "name": "Borguir Mixta + refresco",
+      "description": null,
+      "image_url": null,
+      "price": 8.2,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 20,
+      "product_variants": []
+    },
+    {
+      "id": "combo-clasica-papas",
+      "category_id": "combos-fries",
+      "name": "Borguir Clásica + papas",
+      "description": null,
+      "image_url": null,
+      "price": 3.8,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 21,
+      "product_variants": []
+    },
+    {
+      "id": "combo-chicken-papas",
+      "category_id": "combos-fries",
+      "name": "Borguir Chicken + papas",
+      "description": null,
+      "image_url": null,
+      "price": 4.2,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 22,
+      "product_variants": []
+    },
+    {
+      "id": "combo-mc-papas",
+      "category_id": "combos-fries",
+      "name": "MC Borguir + papas",
+      "description": null,
+      "image_url": null,
+      "price": 4.5,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 23,
+      "product_variants": []
+    },
+    {
+      "id": "combo-proteica-papas",
+      "category_id": "combos-fries",
+      "name": "Borguir Proteica + papas",
+      "description": null,
+      "image_url": null,
+      "price": 6.25,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 24,
+      "product_variants": []
+    },
+    {
+      "id": "combo-special-chicken-papas",
+      "category_id": "combos-fries",
+      "name": "Special Chicken + papas",
+      "description": null,
+      "image_url": null,
+      "price": 6.65,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 25,
+      "product_variants": []
+    },
+    {
+      "id": "combo-doble-papas",
+      "category_id": "combos-fries",
+      "name": "Borguir Doble + papas",
+      "description": null,
+      "image_url": null,
+      "price": 8.2,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 26,
+      "product_variants": []
+    },
+    {
+      "id": "combo-mixta-papas",
+      "category_id": "combos-fries",
+      "name": "Borguir Mixta + papas",
+      "description": null,
+      "image_url": null,
+      "price": 8.8,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 27,
+      "product_variants": []
+    },
+    {
+      "id": "papas-fritas",
+      "category_id": "papas",
+      "name": "Papas fritas",
+      "description": null,
+      "image_url": null,
+      "price": null,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 28,
+      "product_variants": [
+        {
+          "product_id": "papas-fritas",
+          "id": "media",
+          "label": "½ ración",
+          "price": 2.5,
+          "position": 0
+        },
+        {
+          "product_id": "papas-fritas",
+          "id": "racion",
+          "label": "Ración",
+          "price": 4.5,
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": "glup-400",
+      "category_id": "bebidas",
+      "name": "Glup 400 ml",
+      "description": null,
+      "image_url": null,
+      "price": 0.7,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 29,
+      "product_variants": []
+    },
+    {
+      "id": "glup-1l",
+      "category_id": "bebidas",
+      "name": "Glup 1 litro",
+      "description": null,
+      "image_url": null,
+      "price": 0.9,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 30,
+      "product_variants": []
+    },
+    {
+      "id": "pepsi-golden",
+      "category_id": "bebidas",
+      "name": "Pepsi / Golden",
+      "description": null,
+      "image_url": null,
+      "price": 1.2,
+      "featured": false,
+      "badge": null,
+      "available": true,
+      "position": 31,
+      "product_variants": []
+    }
+  ],
+  "toppings": [
+    {
+      "id": "cebolla-caramelizada",
+      "name": "Cebolla caramelizada",
+      "price": 0.3,
+      "available": true,
+      "position": 0
+    },
+    {
+      "id": "pepinillos",
+      "name": "Pepinillos",
+      "price": 0.3,
+      "available": true,
+      "position": 1
+    },
+    {
+      "id": "queso-amarillo",
+      "name": "Queso amarillo",
+      "price": 0.4,
+      "available": true,
+      "position": 2
+    },
+    {
+      "id": "tocineta",
+      "name": "Tocineta",
+      "price": 0.4,
+      "available": true,
+      "position": 3
+    },
+    {
+      "id": "queso-americano",
+      "name": "Queso americano",
+      "price": 0.45,
+      "available": true,
+      "position": 4
+    }
+  ],
+  "promos": [
+    {
+      "id": "856b6b3d-40ba-4b3f-8b1a-44007f4fcbcb",
+      "kind": "product",
+      "product_id": "combo-2",
+      "category_id": null,
+      "eyebrow": "Combos Borguir's",
+      "title": null,
+      "position": 0
+    },
+    {
+      "id": "44a601d2-0290-4e5a-8004-3224f24235df",
+      "kind": "product",
+      "product_id": "combo-1",
+      "category_id": null,
+      "eyebrow": "Combo 1",
+      "title": null,
+      "position": 1
+    },
+    {
+      "id": "f777a8c3-e44d-4d55-9b50-d2262061ed0d",
+      "kind": "category",
+      "product_id": null,
+      "category_id": "combos-fries",
+      "eyebrow": "Combos fries",
+      "title": "Tu Borguir favorita con papas",
+      "position": 2
+    }
+  ]
+}

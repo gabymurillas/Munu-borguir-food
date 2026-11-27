@@ -82,7 +82,7 @@ export function priceLines(lines: CartLine[], catalog: CatalogLookup): PricedLin
   return lines.flatMap((line) => {
     const product = catalog.getProduct(line.productId);
     const variant = product?.variants.find((v) => v.id === line.variantId);
-    if (!product || !variant) return [];
+    if (!product || !variant || !product.available) return [];
 
     const toppings = line.toppingIds
       .map((id) => catalog.getTopping(id))

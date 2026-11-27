@@ -5,17 +5,22 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# El panel /admin anterior se eliminó: redirigir enlaces viejos al menú.
-[[redirects]]
-  from = "/admin/*"
-  to = "/"
-  status = 301
+# Funciones serverless (POST /api/publish). Ver netlify/functions/publish.mts.
+[functions]
+  directory = "netlify/functions"
 
 # Los assets generados por Astro llevan hash en el nombre: caché inmutable.
 [[headers]]
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Panel de administración: fuera de buscadores y sin caché del HTML.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
 
 [[headers]]
   for = "/*"

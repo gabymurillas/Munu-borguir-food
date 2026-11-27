@@ -14,7 +14,9 @@ export default function ProductCard({ product, compact = false }: Props) {
   const fromPrice = product.variants.length > 1;
 
   return (
-    <article class="flex h-full flex-col gap-2 rounded-2xl border border-line bg-white p-2.5">
+    <article
+      class={`flex h-full flex-col gap-2 rounded-2xl border border-line bg-white p-2.5 ${product.available ? '' : 'opacity-70'}`}
+    >
       <div class="relative">
         <ProductImage
           product={product}

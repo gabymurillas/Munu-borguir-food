@@ -22,11 +22,17 @@ const productSchema = z
     categoryId: id,
     name: z.string().min(1),
     description: z.string().min(1).optional(),
-    image: z.string().startsWith('/').optional(),
+    /** Ruta en public/ ("/images/…") o URL https (Supabase Storage). */
+    image: z
+      .string()
+      .regex(/^(\/|https:\/\/)/, 'Debe empezar con "/" o "https://"')
+      .optional(),
     price: price.optional(),
     variants: z.array(variantSchema).min(2).optional(),
     featured: z.boolean().optional(),
     badge: z.string().min(1).max(12).optional(),
+    /** false = se muestra como "Agotado" y no se puede pedir. */
+    available: z.boolean().optional(),
   })
   .refine((p) => (p.price === undefined) !== (p.variants === undefined), {
     message: 'Cada producto necesita "price" o "variants" (no ambos).',
@@ -40,9 +46,16 @@ const categorySchema = z.object({
   allowToppings: z.boolean().optional(),
   /** "list" = filas compactas (combos, bebidas); por defecto, grilla de tarjetas. */
   layout: z.enum(['grid', 'list']).optional(),
+  /** false = la categoría y sus productos no se muestran. */
+  visible: z.boolean().optional(),
 });
 
-const toppingSchema = z.object({ id, name: z.string().min(1), price });
+const toppingSchema = z.object({
+  id,
+  name: z.string().min(1),
+  price,
+  available: z.boolean().optional(),
+});
 
 const promoSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('product'), productId: id, eyebrow: z.string().min(1) }),

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import UiIcon from '@/components/icons/UiIcon';
-import { getProduct, needsOptions } from '@/lib/menu/catalog';
+import { getProduct, isOrderable, needsOptions } from '@/lib/menu/catalog';
 import { addToCart } from '@/stores/cart';
 import { openProduct } from '@/stores/ui';
 
@@ -37,6 +37,14 @@ export default function AddButton({ productId, variant = 'solid', label = 'Agreg
   };
 
   const name = product.name;
+
+  if (!isOrderable(product)) {
+    return (
+      <span class="grid h-11 shrink-0 place-items-center rounded-xl bg-cream-deep px-3 text-xs font-bold text-ink-muted">
+        Agotado
+      </span>
+    );
+  }
 
   if (variant === 'icon' || variant === 'outline') {
     return (

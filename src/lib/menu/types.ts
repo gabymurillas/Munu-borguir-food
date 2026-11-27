@@ -27,6 +27,7 @@ export interface Product {
   variants: Variant[];
   featured: boolean;
   badge?: string;
+  available: boolean;
 }
 
 export interface Topping {
