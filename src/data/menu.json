@@ -349,7 +349,8 @@
       "categoryId": "terneritos",
       "name": "Ternerito jumbo",
       "description": "Ternerito bla bla.",
-      "price": 5
+      "price": 5,
+      "soldOut": true
     }
   ],
   "promos": [
