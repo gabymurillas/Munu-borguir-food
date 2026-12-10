@@ -69,6 +69,19 @@ describe('cart', () => {
     expect(priceLines(lines, catalog)).toEqual([]);
   });
 
+  it('descarta líneas de productos agotados', () => {
+    const lines = addItem([], { productId: 'mc-borguir', variantId: 'default' });
+    const soldOut = {
+      getTopping,
+      getProduct: (id: string) => {
+        const product = getProduct(id);
+        return product && { ...product, soldOut: true };
+      },
+    };
+    expect(priceLines(lines, catalog)).toHaveLength(1);
+    expect(priceLines(lines, soldOut)).toEqual([]);
+  });
+
   it('valida datos persistidos', () => {
     expect(
       isCartLine({

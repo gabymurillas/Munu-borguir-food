@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "admin:hash": "node scripts/admin-hash.mjs",
     "verify": "npm run check && npm run test && npm run format:check"
   },
   "dependencies": {

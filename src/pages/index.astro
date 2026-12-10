@@ -10,20 +10,30 @@ import CartBar from '@/components/cart/CartBar';
 import CartSummary from '@/components/cart/CartSummary';
 import rawMenu from '@/data/menu.json';
 import { assertValidMenu } from '@/lib/menu/schema';
-import { menu } from '@/lib/menu/catalog';
+import { chips } from '@/stores/ui';
 
 // Falla el build con un mensaje claro si alguien rompe src/data/menu.json.
 assertValidMenu(rawMenu);
 
-const categories = menu.categories.map(({ id, name }) => ({ id, name }));
+// Ids que abren un chip distinto del primero: con ellos en el #hash, las promos no se muestran.
+const firstChipId = chips[0]?.id ?? '';
+const otherIds = chips
+  .flatMap((chip) => [chip.id, ...chip.categories.map((c) => c.id)])
+  .filter((id) => id !== firstChipId);
 ---
 
 <BaseLayout>
+  <script is:inline define:vars={{ otherIds }}>
+    // Antes de pintar: un enlace como /#combos abre sin mostrar (y luego quitar) las promos.
+    if (otherIds.includes(decodeURIComponent(location.hash.slice(1)))) {
+      document.documentElement.setAttribute('data-hide-promos', '');
+    }
+  </script>
   <SiteHeader showSearch />
 
   <div class="sticky top-0 z-20 border-b border-line bg-cream/95 backdrop-blur">
     <div class="mx-auto max-w-7xl px-4 md:px-6">
-      <CategoryNav client:idle categories={categories} />
+      <CategoryNav client:load />
     </div>
   </div>
 

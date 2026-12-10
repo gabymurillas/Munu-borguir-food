@@ -1,6 +1,6 @@
 ---
 import { site } from '@/config/site';
-import FoodIcon from '@/components/icons/FoodIcon';
+import LogoBadge from './LogoBadge.astro';
 
 interface Props {
   tone?: 'ink' | 'brand';
@@ -14,14 +14,7 @@ const { tone = 'ink' } = Astro.props;
   class="flex shrink-0 items-center gap-2.5 no-underline"
   aria-label={`${site.name}, inicio`}
 >
-  <span
-    class:list={[
-      'grid size-10 place-items-center rounded-full md:size-12',
-      tone === 'ink' ? 'bg-ink text-brand' : 'bg-brand text-ink',
-    ]}
-  >
-    <FoodIcon name="burger" size={28} strokeWidth={2.6} />
-  </span>
+  <LogoBadge class="size-14 shrink-0 drop-shadow-sm md:size-[4.5rem]" />
   <span class="flex flex-col leading-none">
     <span
       class:list={[

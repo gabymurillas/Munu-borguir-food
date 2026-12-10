@@ -16,7 +16,7 @@ const variantSchema = z.object({
   price,
 });
 
-const productSchema = z
+export const productSchema = z
   .object({
     id,
     categoryId: id,
@@ -27,6 +27,8 @@ const productSchema = z
     variants: z.array(variantSchema).min(2).optional(),
     featured: z.boolean().optional(),
     badge: z.string().min(1).max(12).optional(),
+    /** Agotado: se muestra en gris y no se puede pedir. */
+    soldOut: z.boolean().optional(),
   })
   .refine((p) => (p.price === undefined) !== (p.variants === undefined), {
     message: 'Cada producto necesita "price" o "variants" (no ambos).',
@@ -40,6 +42,8 @@ const categorySchema = z.object({
   allowToppings: z.boolean().optional(),
   /** "list" = filas compactas (combos, bebidas); por defecto, grilla de tarjetas. */
   layout: z.enum(['grid', 'list']).optional(),
+  /** Categorías con el mismo "group" comparten un chip (ej. todos los combos bajo "Combos"). */
+  group: z.string().min(1).max(20).optional(),
 });
 
 const toppingSchema = z.object({ id, name: z.string().min(1), price });

@@ -9,6 +9,8 @@ export interface Category {
   icon: CategoryIcon;
   allowToppings: boolean;
   layout: 'grid' | 'list';
+  /** Nombre del chip que agrupa varias categorías (ej. "Combos"). */
+  group?: string;
 }
 
 export interface Variant {
@@ -27,6 +29,7 @@ export interface Product {
   variants: Variant[];
   featured: boolean;
   badge?: string;
+  soldOut: boolean;
 }
 
 export interface Topping {

@@ -6,28 +6,34 @@ import ProductImage from './ProductImage';
 
 interface Props {
   product: Product;
-  compact?: boolean;
 }
 
 /** Tarjeta vertical con foto, para productos principales. */
-export default function ProductCard({ product, compact = false }: Props) {
+export default function ProductCard({ product }: Props) {
   const fromPrice = product.variants.length > 1;
 
   return (
     <article class="flex h-full flex-col gap-2 rounded-2xl border border-line bg-white p-2.5">
       <div class="relative">
-        <ProductImage
-          product={product}
-          class={`w-full rounded-xl ${compact ? 'h-28' : 'h-32 md:h-40'}`}
-        />
-        {product.badge && (
-          <span class="absolute top-2 left-2 rounded-md bg-ink px-1.5 py-0.5 text-[0.625rem] font-extrabold tracking-wide text-white uppercase">
-            {product.badge}
+        <ProductImage product={product} class="h-32 w-full rounded-xl md:h-40" />
+        {product.soldOut ? (
+          <span class="absolute top-2 left-2 rounded-md bg-white px-1.5 py-0.5 text-[0.625rem] font-extrabold tracking-wide text-ink uppercase">
+            Agotado
           </span>
+        ) : (
+          product.badge && (
+            <span class="absolute top-2 left-2 rounded-md bg-ink px-1.5 py-0.5 text-[0.625rem] font-extrabold tracking-wide text-white uppercase">
+              {product.badge}
+            </span>
+          )
         )}
       </div>
-      <h3 class="text-sm leading-snug font-bold md:text-[0.9375rem]">{product.name}</h3>
-      {!compact && product.description && (
+      <h3
+        class={`text-sm leading-snug font-bold md:text-[0.9375rem] ${product.soldOut ? 'text-ink-muted' : ''}`}
+      >
+        {product.name}
+      </h3>
+      {product.description && (
         <p class="line-clamp-3 text-xs leading-relaxed text-ink-muted md:text-[0.8125rem]">
           {product.description}
         </p>
@@ -39,7 +45,7 @@ export default function ProductCard({ product, compact = false }: Props) {
           prefix={fromPrice ? 'desde' : undefined}
           withSecondary
         />
-        <AddButton productId={product.id} variant={compact ? 'icon' : 'solid'} />
+        <AddButton productId={product.id} variant="solid" />
       </div>
     </article>
   );

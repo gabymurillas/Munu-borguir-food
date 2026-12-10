@@ -9,7 +9,7 @@ const [hero, ...secondary] = menu.promos;
 ---
 
 {hero && (
-  <section aria-label="Promociones" class="flex flex-col gap-3 md:flex-row md:gap-4">
+  <section aria-label="Promociones" data-promos class="flex flex-col gap-3 md:flex-row md:gap-4">
     {hero.kind === 'product' && (
       <div
         class="food-pattern flex flex-1 items-center gap-4 overflow-hidden rounded-3xl bg-ink p-5 md:basis-2/3 md:gap-6 md:p-8"

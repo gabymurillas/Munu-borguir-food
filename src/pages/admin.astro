@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Logo from '@/components/layout/Logo.astro';
+import AdminApp from '@/components/admin/AdminApp';
+---
+
+<BaseLayout title="Panel" noindex>
+  <header class="food-pattern bg-brand" style="--pattern-opacity: 0.09; --pattern-size: 200px">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+      <Logo />
+      <span class="rounded-full bg-ink px-3 py-1.5 text-xs font-extrabold tracking-wider text-brand uppercase">
+        Panel
+      </span>
+    </div>
+  </header>
+
+  <main id="contenido" class="mx-auto max-w-6xl px-4 pt-6 md:px-6 md:pt-10">
+    <AdminApp client:load />
+  </main>
+</BaseLayout>

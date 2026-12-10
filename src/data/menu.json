@@ -22,6 +22,7 @@
     },
     {
       "id": "combos",
+      "group": "Combos",
       "name": "Combos Borguir's",
       "description": "Con refresco de 400 ml.",
       "icon": "combo",
@@ -29,6 +30,7 @@
     },
     {
       "id": "combos-perros",
+      "group": "Combos",
       "name": "Combo perros",
       "description": "Con refresco de 400 ml.",
       "icon": "hotdog",
@@ -36,6 +38,7 @@
     },
     {
       "id": "combos-hamburguesas",
+      "group": "Combos",
       "name": "Combo hamburguesas",
       "description": "Con refresco de 400 ml.",
       "icon": "combo",
@@ -43,6 +46,7 @@
     },
     {
       "id": "combos-fries",
+      "group": "Combos",
       "name": "Combos fries",
       "description": "Tu Borguir favorita con papas fritas.",
       "icon": "fries",
@@ -72,6 +76,7 @@
   "products": [
     {
       "id": "borguir-clasica",
+      "image": "/images/productos/borguir-clasica.webp",
       "categoryId": "hamburguesas",
       "name": "Borguir Clásica",
       "description": "Carne, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
@@ -86,6 +91,7 @@
     },
     {
       "id": "mc-borguir",
+      "image": "/images/productos/mc-borguir.webp",
       "categoryId": "hamburguesas",
       "name": "MC Borguir",
       "description": "Carne, queso americano, lechuga, cebolla caramelizada o cruda, papitas, salsas tradicionales y salsa de la casa.",
@@ -95,6 +101,7 @@
     },
     {
       "id": "especial-proteica",
+      "image": "/images/productos/especial-proteica.webp",
       "categoryId": "hamburguesas",
       "name": "Especial Proteica",
       "description": "Carne, huevo, tocineta, queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
@@ -109,6 +116,7 @@
     },
     {
       "id": "borguir-doble",
+      "image": "/images/productos/borguir-doble.webp",
       "categoryId": "hamburguesas",
       "name": "Borguir Doble",
       "description": "Doble carne, huevo, tocineta, doble queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
@@ -117,6 +125,7 @@
     },
     {
       "id": "borguir-mixta",
+      "image": "/images/productos/borguir-mixta.webp",
       "categoryId": "hamburguesas",
       "name": "Borguir Mixta",
       "description": "Carne, pollo, huevo, tocineta, doble queso americano, jamón, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
@@ -125,6 +134,7 @@
 
     {
       "id": "perro-normal",
+      "image": "/images/productos/perro-normal.webp",
       "categoryId": "perros",
       "name": "Perro Normal",
       "description": "Salchicha winner, cebolla, ensalada, papitas, queso y salsa de la casa.",
@@ -135,6 +145,7 @@
     },
     {
       "id": "perro-especial",
+      "image": "/images/productos/perro-especial.webp",
       "categoryId": "perros",
       "name": "Perro Especial",
       "description": "Salchicha winner, tocineta, jamón, queso amarillo, cebolla, ensalada, papitas y salsa de la casa.",
@@ -156,6 +167,7 @@
 
     {
       "id": "combo-1",
+      "image": "/images/productos/combo-1.webp",
       "categoryId": "combos",
       "name": "Combo 1",
       "description": "1 perro normal + 1 perro especial + refresco de 400 ml.",

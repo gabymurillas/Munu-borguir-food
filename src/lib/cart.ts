@@ -77,12 +77,12 @@ export function setQuantity(lines: CartLine[], key: string, quantity: number): C
   return lines.map((line) => (line.key === key ? { ...line, quantity: next } : line));
 }
 
-/** Enriquece las líneas con datos del menú y descarta las que ya no existen en él. */
+/** Enriquece las líneas con datos del menú y descarta las que ya no existen o están agotadas. */
 export function priceLines(lines: CartLine[], catalog: CatalogLookup): PricedLine[] {
   return lines.flatMap((line) => {
     const product = catalog.getProduct(line.productId);
     const variant = product?.variants.find((v) => v.id === line.variantId);
-    if (!product || !variant) return [];
+    if (!product || product.soldOut || !variant) return [];
 
     const toppings = line.toppingIds
       .map((id) => catalog.getTopping(id))

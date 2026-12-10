@@ -56,6 +56,11 @@
   }
 }
 
+/* Promos solo en el chip "Populares" (ver HIDE_PROMOS_ATTR en src/stores/ui.ts). */
+html[data-hide-promos] [data-promos] {
+  display: none;
+}
+
 @layer components {
   /* Patrón de íconos de comida como máscara: color y opacidad configurables por variables.
      Uso: class="food-pattern" style="--pattern-color: …; --pattern-opacity: .1" */

@@ -38,6 +38,18 @@ export default function AddButton({ productId, variant = 'solid', label = 'Agreg
 
   const name = product.name;
 
+  if (product.soldOut) {
+    return (
+      <span
+        class={`grid shrink-0 place-items-center rounded-xl bg-cream-deep text-xs font-bold text-ink-muted ${
+          variant === 'icon' || variant === 'outline' ? 'h-11 px-2.5' : 'h-11 px-4'
+        }`}
+      >
+        Agotado
+      </span>
+    );
+  }
+
   if (variant === 'icon' || variant === 'outline') {
     return (
       <button

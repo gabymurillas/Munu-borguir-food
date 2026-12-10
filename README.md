@@ -21,9 +21,24 @@ Menú digital de Borguir Food (San Juan de los Morros). El cliente arma su pedid
 | `npm run format`  | Formatea el código con Prettier                               |
 | `npm run verify`  | `check` + `test` + `format:check` (correr antes de un PR)     |
 
-## Cómo cambiar el menú
+## Panel del local (`/admin`)
 
-Todo el menú vive en **`src/data/menu.json`**. Para cambiar un precio, edita el número y publica.
+El dueño entra en **`/admin`** con su contraseña y puede cambiar precios, fotos, agregar o eliminar productos y marcar **Agotado**. Los cambios se acumulan como borrador y, al tocar **Publicar**, se guardan en un solo commit en GitHub; Netlify vuelve a publicar el sitio en 1–2 minutos.
+
+**Cómo funciona la seguridad:** la contraseña nunca está en el código de la página. La revisa una función de Netlify (`netlify/functions/admin.ts`) contra un hash scrypt y abre una sesión en una cookie `HttpOnly` firmada (7 días). El token de GitHub solo vive en las variables de Netlify.
+
+**Configuración (una sola vez):**
+
+1. `npm run admin:hash -- "la-contraseña"` → copia `ADMIN_PASSWORD_HASH` y `ADMIN_SESSION_SECRET`.
+2. En GitHub, crea un token _fine-grained_ con acceso **solo a este repositorio** y permiso **Contents: Read and write**.
+3. En Netlify → _Site configuration → Environment variables_, agrega las variables de [`.env.example`](.env.example): `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`, `ADMIN_NAME`, `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH`.
+4. Vuelve a desplegar.
+
+**Probar en local:** copia `.env.example` como `.env`, llena las dos primeras variables y corre `npm run dev`. Sin `GITHUB_TOKEN`, el panel guarda en los archivos del proyecto.
+
+## Cómo cambiar el menú a mano
+
+Todo el menú vive en **`src/data/menu.json`** (el panel edita este mismo archivo). Para cambiar un precio, edita el número y publica.
 
 ```jsonc
 // Producto con un solo precio (en USD)
@@ -34,7 +49,8 @@ Todo el menú vive en **`src/data/menu.json`**. Para cambiar un precio, edita el
   "variants": [{ "id": "media", "label": "½ ración", "price": 2.5 }, { "id": "racion", "label": "Ración", "price": 4.5 }] }
 ```
 
-- `featured: true` lo muestra en "Los más pedidos". `badge` agrega una etiqueta corta ("Top").
+- `featured: true` lo muestra en "Los más pedidos". `badge` agrega una etiqueta corta ("Top"). `soldOut: true` lo marca como agotado.
+- `group` en una categoría junta varias bajo un mismo chip (ej. todos los combos en "Combos").
 - Los toppings se ofrecen en las categorías con `"allowToppings": true`.
 - `promos` define los banners: el primero es el principal.
 - `image` (opcional) es una ruta dentro de `public/`, ej. `"/images/productos/mc-borguir.webp"` (recomendado: WebP, 800×600).
@@ -80,5 +96,5 @@ Netlify lee `netlify.toml`: `npm run build` → publica `dist/` con Node 22. Cad
 
 ## Pendientes
 
-- Fotos reales de los productos (`public/images/productos/`).
+- Fotos del resto de productos (se pueden subir desde `/admin`).
 - Imagen para compartir en redes (`og:image`, 1200×630).

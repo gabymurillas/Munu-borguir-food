@@ -16,6 +16,7 @@ export function normalizeMenu(input: MenuInput): Menu {
     icon: c.icon,
     allowToppings: c.allowToppings ?? false,
     layout: c.layout ?? 'grid',
+    group: c.group,
   }));
 
   const products: Product[] = input.products.map((p) => ({
@@ -26,6 +27,7 @@ export function normalizeMenu(input: MenuInput): Menu {
     image: p.image,
     featured: p.featured ?? false,
     badge: p.badge,
+    soldOut: p.soldOut ?? false,
     variants: p.variants
       ? p.variants.map((v) => ({ id: v.id, label: v.label, priceCents: toCents(v.price) }))
       : [{ id: DEFAULT_VARIANT_ID, label: '', priceCents: toCents(p.price ?? 0) }],

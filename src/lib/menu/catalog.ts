@@ -17,7 +17,8 @@ export const getProduct = (id: string): Product | undefined => productById.get(i
 export const getCategory = (id: string): Category | undefined => categoryById.get(id);
 export const getTopping = (id: string): Topping | undefined => toppingById.get(id);
 
-export const featuredProducts = (): Product[] => menu.products.filter((p) => p.featured);
+export const featuredProducts = (): Product[] =>
+  menu.products.filter((p) => p.featured && !p.soldOut);
 
 /** Toppings disponibles para un producto (dependen de su categoría). */
 export const toppingsFor = (product: Product): Topping[] =>

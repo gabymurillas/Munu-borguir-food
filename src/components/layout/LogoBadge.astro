@@ -1,0 +1,94 @@
+---
+/**
+ * Emblema de Borguir Food en vector: aro marrón, "BORGUIR" / "FOOD" en arco y la
+ * hamburguesa sonriente. Escala sin perder nitidez a cualquier tamaño.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+// Ids únicos por instancia (el logo aparece en el header y en el footer).
+const uid = Math.random().toString(36).slice(2, 8);
+const topArc = `arc-top-${uid}`;
+const bottomArc = `arc-bottom-${uid}`;
+---
+
+<svg viewBox="0 0 200 200" class={className} aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Arco superior: el texto crece hacia afuera desde r=58. -->
+    <path id={topArc} d="M 42 100 A 58 58 0 0 1 158 100" />
+    <!-- Arco inferior (izq → der por abajo): el texto crece hacia el centro desde r=83. -->
+    <path id={bottomArc} d="M 17 100 A 83 83 0 0 0 183 100" />
+  </defs>
+
+  <circle cx="100" cy="100" r="98" fill="#4a1e0e"></circle>
+  <circle cx="100" cy="100" r="92" fill="#f5b400"></circle>
+
+  <g
+    fill="#4a1e0e"
+    font-family="'Archivo Variable', 'Archivo', 'Arial Black', sans-serif"
+    font-weight="900"
+    font-size="31"
+    letter-spacing="1"
+  >
+    <text text-anchor="middle">
+      <textPath href={`#${topArc}`} startOffset="50%">
+        BORGUIR
+      </textPath>
+    </text>
+    <text text-anchor="middle">
+      <textPath href={`#${bottomArc}`} startOffset="50%">
+        FOOD
+      </textPath>
+    </text>
+  </g>
+
+  <!-- Destellos laterales -->
+  <g fill="#4a1e0e">
+    <path
+      d="M0 -9 L2.6 -2.6 L9 0 L2.6 2.6 L0 9 L-2.6 2.6 L-9 0 L-2.6 -2.6 Z"
+      transform="translate(37 116)"
+    ></path>
+    <path
+      d="M0 -9 L2.6 -2.6 L9 0 L2.6 2.6 L0 9 L-2.6 2.6 L-9 0 L-2.6 -2.6 Z"
+      transform="translate(163 116)"
+    ></path>
+  </g>
+
+  <!-- Hamburguesa -->
+  <g stroke="#4a1e0e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Pan de arriba -->
+    <path d="M66 98 C66 74 82 63 100 63 C118 63 134 74 134 98 Z" fill="#ffc933"></path>
+    <!-- Lechuga -->
+    <path
+      d="M62 101 q4 6 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0"
+      fill="none"
+      stroke-width="3.5"
+    ></path>
+    <!-- Queso con goteo -->
+    <path
+      d="M64 106 H136 L130 112 L124 108 L116 117 L108 108 H92 L86 115 L80 108 L72 113 Z"
+      fill="#ffe27a"
+    ></path>
+    <!-- Carne -->
+    <rect x="63" y="109" width="74" height="12" rx="6" fill="#4a1e0e"></rect>
+    <!-- Pan de abajo -->
+    <path d="M65 125 H135 V128 a8 8 0 0 1 -8 8 H73 a8 8 0 0 1 -8 -8 Z" fill="#ffc933"></path>
+  </g>
+  <!-- Carita y ajonjolí -->
+  <g fill="#4a1e0e">
+    <circle cx="92" cy="80" r="3"></circle>
+    <circle cx="108" cy="80" r="3"></circle>
+    <ellipse cx="80" cy="77" rx="1.8" ry="3" transform="rotate(-30 80 77)"></ellipse>
+    <ellipse cx="120" cy="77" rx="1.8" ry="3" transform="rotate(30 120 77)"></ellipse>
+    <ellipse cx="100" cy="69" rx="3" ry="1.8"></ellipse>
+  </g>
+  <path
+    d="M94 86 q3 4 6 0 q3 4 6 0"
+    fill="none"
+    stroke="#4a1e0e"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  ></path>
+</svg>
