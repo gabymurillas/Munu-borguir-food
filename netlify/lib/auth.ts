@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 
 /**
  * Autenticación del panel /admin. Corre SOLO en funciones de Netlify (servidor): la contraseña
@@ -26,6 +26,14 @@ export function cleanStoredHash(stored: string): string {
     .replace(/^ADMIN_PASSWORD_HASH\s*=\s*/, '')
     .replace(/^["']|["']$/g, '')
     .trim();
+}
+
+/**
+ * Huella corta del hash guardado, para comprobar que Netlify usa el valor esperado
+ * (la muestra /api/admin/diag y `npm run admin:hash -- --check`). No revela la contraseña ni el hash.
+ */
+export function hashFingerprint(stored: string): string {
+  return createHash('sha256').update(cleanStoredHash(stored)).digest('hex').slice(0, 8);
 }
 
 export function verifyPassword(password: string, stored: string): boolean {

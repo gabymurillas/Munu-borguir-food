@@ -5,7 +5,7 @@
 //
 // La contraseña se escribe en el teclado, no en el comando: así PowerShell/cmd no alteran
 // caracteres como $ ^ % & ! ñ, y no queda guardada en el historial de la terminal.
-import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { createInterface } from 'node:readline';
 
 const KEY_LENGTH = 32;
@@ -67,6 +67,10 @@ if (process.argv.includes('--check')) {
       ? '\n✓ Coinciden: esa contraseña abre el panel con ese hash.\n'
       : '\n✗ NO coinciden: genera un hash nuevo con "npm run admin:hash" y reemplázalo en Netlify.\n',
   );
+  const fingerprint = createHash('sha256').update(cleanHash(stored)).digest('hex').slice(0, 8);
+  console.log(`Huella de este hash: ${fingerprint}`);
+  console.log('Compárala con la que muestra https://<tu-sitio>/api/admin/diag');
+  console.log('Si son distintas, el sitio publicado usa otro valor de ADMIN_PASSWORD_HASH.\n');
   process.exit(result ? 0 : 1);
 }
 

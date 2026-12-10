@@ -1,8 +1,10 @@
 import { menuSchema } from '../../src/lib/menu/schema';
 import {
   SESSION_COOKIE,
+  cleanStoredHash,
   clearedSessionCookie,
   createSessionToken,
+  hashFingerprint,
   readCookie,
   sessionCookie,
   verifyPassword,
@@ -18,6 +20,7 @@ import { ConflictError, getStorage, type NewFile } from '../lib/storage';
  *   GET  /api/admin/session                          → { name } o 401
  *   GET  /api/admin/menu                             → { menu, version }
  *   PUT  /api/admin/menu     { menu, version, images } → publica (commit en GitHub)
+ *   GET  /api/admin/diag                             → formato y huella del hash (sin secretos)
  *
  * Variables de entorno (Netlify → Site configuration → Environment variables):
  *   ADMIN_PASSWORD_HASH  generada con `npm run admin:hash`
@@ -72,13 +75,23 @@ export default async (req: Request): Promise<Response> => {
   const route = url.pathname.replace(/^\/api\/admin\/?/, '');
   const secure = url.protocol === 'https:';
 
+  // Diagnóstico sin datos sensibles: compara la huella con `npm run admin:hash -- --check`.
+  if (route === 'diag' && req.method === 'GET') {
+    const valid = /^scrypt:[0-9a-f]{32}:[0-9a-f]{64}$/.test(cleanStoredHash(passwordHash));
+    return json({ hash: valid ? 'ok' : 'formato inválido', huella: hashFingerprint(passwordHash) });
+  }
+
   // Las peticiones que cambian algo deben venir del propio sitio.
   if (req.method !== 'GET' && !isSameOrigin(req)) return error('Origen no permitido.', 403);
 
   if (route === 'login' && req.method === 'POST') {
     const body = await readJson(req);
     const password = typeof body?.password === 'string' ? body.password : '';
-    if (!password || password.length > 200 || !verifyPassword(password, passwordHash)) {
+    // El teclado del teléfono a veces añade un espacio al final; admin:hash no permite espacios en los extremos.
+    const ok =
+      verifyPassword(password, passwordHash) ||
+      (password.trim() !== password && verifyPassword(password.trim(), passwordHash));
+    if (!password || password.length > 200 || !ok) {
       await new Promise((r) => setTimeout(r, FAILED_LOGIN_DELAY_MS));
       return error('Contraseña incorrecta.', 401);
     }

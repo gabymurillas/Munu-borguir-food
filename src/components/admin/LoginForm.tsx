@@ -60,6 +60,9 @@ export default function LoginForm({ onSuccess }: Props) {
               // Los tipos de Preact separan "text" y "password"; el input alterna entre ambos.
               type={(visible ? 'text' : 'password') as 'text'}
               autocomplete="current-password"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck={false}
               autofocus
               required
               value={password}
