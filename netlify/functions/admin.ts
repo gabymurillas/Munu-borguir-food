@@ -10,7 +10,13 @@ import {
   verifyPassword,
   verifySessionToken,
 } from '../lib/auth';
-import { ConflictError, getStorage, type NewFile } from '../lib/storage';
+import {
+  ConflictError,
+  StorageError,
+  getStorage,
+  githubConfig,
+  type NewFile,
+} from '../lib/storage';
 
 /**
  * API del panel /admin (función de Netlify en /api/admin/*).
@@ -78,7 +84,19 @@ export default async (req: Request): Promise<Response> => {
   // Diagnóstico sin datos sensibles: compara la huella con `npm run admin:hash -- --check`.
   if (route === 'diag' && req.method === 'GET') {
     const valid = /^scrypt:[0-9a-f]{32}:[0-9a-f]{64}$/.test(cleanStoredHash(passwordHash));
-    return json({ hash: valid ? 'ok' : 'formato inválido', huella: hashFingerprint(passwordHash) });
+    const github = githubConfig(process.env);
+    const tokenKind = !github.token
+      ? 'falta'
+      : /^github_pat_\w{20,}$/.test(github.token)
+        ? 'fine-grained'
+        : /^gh[pousr]_\w{20,}$/.test(github.token)
+          ? 'clásico'
+          : 'formato no reconocido';
+    return json({
+      hash: valid ? 'ok' : 'formato inválido',
+      huella: hashFingerprint(passwordHash),
+      github: { token: tokenKind, repo: github.repo || 'falta', rama: github.branch },
+    });
   }
 
   // Las peticiones que cambian algo deben venir del propio sitio.
@@ -156,7 +174,13 @@ export default async (req: Request): Promise<Response> => {
         );
       }
       console.error(err);
-      return error('No se pudo guardar. Intenta de nuevo en un momento.', 502);
+      if (err instanceof StorageError) return error(err.message, 502);
+      return error(
+        req.method === 'GET'
+          ? 'No se pudo leer el menú. Intenta de nuevo en un momento.'
+          : 'No se pudo guardar. Intenta de nuevo en un momento.',
+        502,
+      );
     }
   }
 

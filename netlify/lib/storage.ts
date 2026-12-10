@@ -36,6 +36,20 @@ export class StorageError extends Error {}
 
 // --- GitHub -------------------------------------------------------------------------------
 
+/** Mensaje claro (sin secretos) para lo que suele fallar al configurar el token. */
+function githubErrorMessage(status: number, repo: string, branch: string): string {
+  if (status === 401) {
+    return 'GitHub rechazó el token (GITHUB_TOKEN inválido o vencido). Crea uno nuevo y reemplázalo en Netlify.';
+  }
+  if (status === 403) {
+    return `El token no tiene permiso "Contents: Read and write" en ${repo}.`;
+  }
+  if (status === 404) {
+    return `GitHub no encuentra ${repo} (rama ${branch}). Revisa GITHUB_REPO, GITHUB_BRANCH y que el token tenga acceso a ese repositorio.`;
+  }
+  return `GitHub respondió ${status}. Intenta de nuevo en un momento.`;
+}
+
 interface GitHubConfig {
   token: string;
   repo: string;
@@ -57,9 +71,7 @@ function githubStorage({ token, repo, branch }: GitHubConfig): MenuStorage {
     if (response.status === 422 || response.status === 409) {
       throw new ConflictError('La rama cambió mientras se publicaba.');
     }
-    if (!response.ok) {
-      throw new StorageError(`GitHub respondió ${response.status} en ${path}`);
-    }
+    if (!response.ok) throw new StorageError(githubErrorMessage(response.status, repo, branch));
     return (await response.json()) as T;
   };
 
@@ -139,14 +151,34 @@ function localStorage(root: string): MenuStorage {
   };
 }
 
+/** Tolera valores pegados como `NOMBRE=valor`, entre comillas o con espacios. */
+export function cleanEnvValue(name: string, value: string | undefined): string {
+  return (value ?? '')
+    .trim()
+    .replace(new RegExp(`^${name}\\s*=\\s*`), '')
+    .replace(/^["']|["']$/g, '')
+    .trim();
+}
+
+/** Acepta `usuario/repo` o la URL completa del repositorio. */
+export function normalizeRepo(value: string): string {
+  return value
+    .replace(/^https?:\/\/github\.com\//i, '')
+    .replace(/\.git$/i, '')
+    .replace(/^\/+|\/+$/g, '');
+}
+
+export function githubConfig(env: Record<string, string | undefined>) {
+  return {
+    token: cleanEnvValue('GITHUB_TOKEN', env.GITHUB_TOKEN),
+    repo: normalizeRepo(cleanEnvValue('GITHUB_REPO', env.GITHUB_REPO)),
+    branch: cleanEnvValue('GITHUB_BRANCH', env.GITHUB_BRANCH) || 'main',
+  };
+}
+
 export function getStorage(env: Record<string, string | undefined>): MenuStorage {
-  if (env.GITHUB_TOKEN && env.GITHUB_REPO) {
-    return githubStorage({
-      token: env.GITHUB_TOKEN,
-      repo: env.GITHUB_REPO,
-      branch: env.GITHUB_BRANCH || 'main',
-    });
-  }
+  const config = githubConfig(env);
+  if (config.token && config.repo) return githubStorage(config);
   if (env.NETLIFY_DEV === 'true') return localStorage(process.cwd());
   throw new StorageError('Faltan GITHUB_TOKEN y GITHUB_REPO en las variables de Netlify.');
 }
