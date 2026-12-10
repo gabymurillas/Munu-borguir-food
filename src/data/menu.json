@@ -343,14 +343,6 @@
       "categoryId": "bebidas",
       "name": "Pepsi / Golden",
       "price": 1.2
-    },
-    {
-      "id": "ternerito-jumbo",
-      "categoryId": "terneritos",
-      "name": "Ternerito jumbo",
-      "description": "Ternerito bla bla.",
-      "price": 5,
-      "soldOut": true
     }
   ],
   "promos": [
