@@ -16,8 +16,9 @@ import {
   type PaymentMethod,
 } from '@/lib/order';
 import { $cartTotalCents, $pricedLines, clearCart, updateQuantity } from '@/stores/cart';
-import { $customer } from '@/stores/customer';
+import { $customer, $location } from '@/stores/customer';
 import { $exchangeRate, rateValue } from '@/stores/exchange-rate';
+import LocationPicker from './LocationPicker';
 import PagoMovilCard from './PagoMovilCard';
 import { useHydrated } from '@/hooks/useHydratedStore';
 
@@ -28,6 +29,7 @@ export default function CheckoutForm() {
   const lines = useStore($pricedLines);
   const total = useStore($cartTotalCents);
   const customer = useStore($customer);
+  const location = useStore($location);
   const rate = rateValue(useStore($exchangeRate));
   const [errors, setErrors] = useState<OrderErrors>({});
   const hydrated = useHydrated();
@@ -36,37 +38,50 @@ export default function CheckoutForm() {
 
   const handleSubmit = (event: Event) => {
     event.preventDefault();
-    const found = validateOrder(lines, customer);
+    const details = { ...customer, location };
+    const found = validateOrder(lines, details);
     setErrors(found);
     if (Object.keys(found).length > 0) {
       const firstField = found.name ? 'nombre' : found.address ? 'direccion' : null;
       if (firstField) document.getElementById(firstField)?.focus();
       return;
     }
-    const message = buildOrderMessage(lines, customer, rate);
+    const message = buildOrderMessage(lines, details, rate);
     window.location.assign(whatsappUrl(site.contact.whatsapp, message));
   };
 
   if (!hydrated) {
     return (
-      <div class="h-64 animate-pulse rounded-3xl bg-cream-deep" aria-label="Cargando tu pedido" />
+      <div
+        // Claves distintas: Preact no reutiliza el esqueleto como tarjeta (contaría como salto).
+        key="cargando"
+        class="flex min-h-[75svh] flex-col gap-3"
+        aria-busy="true"
+        aria-label="Cargando tu pedido"
+      >
+        <div class="h-20 animate-pulse rounded-2xl bg-cream-deep" />
+        <div class="h-20 animate-pulse rounded-2xl bg-cream-deep" />
+        <div class="h-48 animate-pulse rounded-2xl bg-cream-deep" />
+      </div>
     );
   }
 
   if (lines.length === 0) {
     return (
-      <div class="flex flex-col items-center gap-4 rounded-3xl border border-line bg-white px-6 py-14 text-center">
-        <FoodIcon name="burger" size={64} strokeWidth={1.5} class="text-ink-muted" />
-        <h2 class="font-display text-xl font-extrabold">Tu pedido está vacío</h2>
-        <p class="max-w-xs text-sm text-ink-muted">
-          Agrega tus hamburguesas, perros o combos favoritos y vuelve aquí para enviarlo.
-        </p>
-        <a
-          href="/"
-          class="grid h-12 place-items-center rounded-xl bg-ink px-6 font-bold text-white"
-        >
-          Ver el menú
-        </a>
+      <div key="vacio" class="min-h-[75svh]">
+        <div class="flex flex-col items-center gap-4 rounded-3xl border border-line bg-white px-6 py-14 text-center">
+          <FoodIcon name="burger" size={64} strokeWidth={1.5} class="text-ink-muted" />
+          <h2 class="font-display text-xl font-extrabold">Tu pedido está vacío</h2>
+          <p class="max-w-xs text-sm text-ink-muted">
+            Agrega tus hamburguesas, perros o combos favoritos y vuelve aquí para enviarlo.
+          </p>
+          <a
+            href="/"
+            class="grid h-12 place-items-center rounded-xl bg-ink px-6 font-bold text-white"
+          >
+            Ver el menú
+          </a>
+        </div>
       </div>
     );
   }
@@ -184,25 +199,36 @@ export default function CheckoutForm() {
           </label>
 
           {customer.fulfillment === 'delivery' ? (
-            <label class="flex flex-col gap-1.5 text-sm font-bold" for="direccion">
-              Dirección o punto de referencia
-              <input
-                id="direccion"
-                type="text"
-                autocomplete="street-address"
-                value={customer.address}
-                onInput={(e) => $customer.setKey('address', e.currentTarget.value)}
-                placeholder="Urb. Bella Vista, calle…"
-                aria-invalid={Boolean(errors.address)}
-                aria-describedby={errors.address ? 'direccion-error' : undefined}
-                class={inputClass}
-              />
-              {errors.address && (
-                <span id="direccion-error" class="text-xs font-semibold text-danger">
-                  {errors.address}
-                </span>
-              )}
-            </label>
+            <div class="flex flex-col gap-3">
+              <LocationPicker />
+              <label class="flex flex-col gap-1.5 text-sm font-bold" for="direccion">
+                {location ? (
+                  <span>
+                    Punto de referencia <span class="font-normal text-ink-muted">(opcional)</span>
+                  </span>
+                ) : (
+                  'Dirección o punto de referencia'
+                )}
+                <input
+                  id="direccion"
+                  type="text"
+                  autocomplete="street-address"
+                  value={customer.address}
+                  onInput={(e) => $customer.setKey('address', e.currentTarget.value)}
+                  placeholder={
+                    location ? 'Casa azul, portón negro, frente a…' : 'Urb. Bella Vista, calle…'
+                  }
+                  aria-invalid={Boolean(errors.address)}
+                  aria-describedby={errors.address ? 'direccion-error' : undefined}
+                  class={inputClass}
+                />
+                {errors.address && (
+                  <span id="direccion-error" class="text-xs font-semibold text-danger">
+                    {errors.address}
+                  </span>
+                )}
+              </label>
+            </div>
           ) : (
             <p class="flex items-center gap-2 rounded-xl bg-white p-3 text-sm">
               <UiIcon name="pin" class="shrink-0" /> Retira en {site.address.label}

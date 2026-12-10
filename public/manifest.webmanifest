@@ -1,0 +1,16 @@
+{
+  "name": "Borguir Food",
+  "short_name": "Borguir",
+  "description": "Menú de Borguir Food: arma tu pedido y envíalo por WhatsApp.",
+  "lang": "es-VE",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f0e1",
+  "theme_color": "#f5b400",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

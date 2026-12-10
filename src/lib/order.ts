@@ -12,12 +12,28 @@ export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
 export const isPaymentMethod = (value: string): value is PaymentMethod =>
   Object.hasOwn(PAYMENT_LABELS, value);
 
+/** Ubicación compartida desde el teléfono (Geolocation API). `accuracy` en metros. */
+export interface GeoPoint {
+  lat: number;
+  lng: number;
+  accuracy: number;
+}
+
+/** A partir de esta precisión se avisa que la ubicación es aproximada. */
+export const APPROXIMATE_ACCURACY_M = 100;
+
 export interface CustomerDetails {
   name: string;
   fulfillment: Fulfillment;
+  /** Dirección escrita o punto de referencia. Opcional si hay `location`. */
   address: string;
   payment: PaymentMethod;
+  location?: GeoPoint | null;
 }
+
+/** Enlace que abre el punto en Google Maps (o en la app de mapas del repartidor). */
+export const mapsUrl = ({ lat, lng }: GeoPoint): string =>
+  `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
 
 export type OrderErrors = Partial<Record<'name' | 'address' | 'lines', string>>;
 
@@ -25,8 +41,12 @@ export function validateOrder(lines: PricedLine[], customer: CustomerDetails): O
   const errors: OrderErrors = {};
   if (lines.length === 0) errors.lines = 'Tu pedido está vacío.';
   if (customer.name.trim().length < 2) errors.name = 'Escribe tu nombre.';
-  if (customer.fulfillment === 'delivery' && customer.address.trim().length < 5) {
-    errors.address = 'Indica una dirección o punto de referencia.';
+  if (
+    customer.fulfillment === 'delivery' &&
+    !customer.location &&
+    customer.address.trim().length < 5
+  ) {
+    errors.address = 'Comparte tu ubicación o escribe una dirección o punto de referencia.';
   }
   return errors;
 }
@@ -48,10 +68,22 @@ export function buildOrderMessage(
     return `• *${line.quantity}×* ${line.product.name}${variant} — ${formatUsd(line.totalCents)}${extras}${note}`;
   });
 
-  const delivery =
-    customer.fulfillment === 'delivery'
-      ? `*Entrega:* Delivery\n*Dirección:* ${customer.address.trim()}`
-      : '*Entrega:* Retiro en el local';
+  const delivery: string[] = [];
+  if (customer.fulfillment === 'pickup') {
+    delivery.push('*Entrega:* Retiro en el local');
+  } else {
+    delivery.push('*Entrega:* Delivery');
+    const address = customer.address.trim();
+    const { location } = customer;
+    if (address) delivery.push(`*${location ? 'Referencia' : 'Dirección'}:* ${address}`);
+    if (location) {
+      const approx =
+        location.accuracy > APPROXIMATE_ACCURACY_M
+          ? ` (aprox. ±${Math.round(location.accuracy)} m)`
+          : '';
+      delivery.push(`*Ubicación:* ${mapsUrl(location)}${approx}`);
+    }
+  }
 
   const totalLine = rate
     ? `*Total:* ${formatUsd(total)} (≈ ${formatVes(usdCentsToVes(total, rate))} · tasa BCV ${rate.toFixed(2)})`
@@ -65,7 +97,7 @@ export function buildOrderMessage(
     totalLine,
     '',
     `*Nombre:* ${customer.name.trim()}`,
-    delivery,
+    ...delivery,
     `*Pago:* ${PAYMENT_LABELS[customer.payment]}`,
   ].join('\n');
 }

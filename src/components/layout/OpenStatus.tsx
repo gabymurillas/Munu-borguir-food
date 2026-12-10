@@ -18,13 +18,20 @@ export default function OpenStatus() {
 
   return (
     <span class="flex items-center gap-1.5">
-      {open !== null && (
-        <span
-          class={`size-2 rounded-full ${open ? 'bg-success' : 'bg-danger'}`}
-          aria-hidden="true"
-        />
+      <span
+        class={`size-2 rounded-full ${open === null ? 'bg-ink/25' : open ? 'bg-success' : 'bg-danger'}`}
+        aria-hidden="true"
+      />
+      {/* Antes de calcularlo, reserva el ancho del texto para que el header no salte. */}
+      {open === null ? (
+        <span class="invisible" aria-hidden="true">
+          Abierto ·{' '}
+        </span>
+      ) : open ? (
+        'Abierto · '
+      ) : (
+        'Cerrado · '
       )}
-      {open === null ? '' : open ? 'Abierto · ' : 'Cerrado · '}
       {site.hours.label}
     </span>
   );

@@ -31,6 +31,11 @@ describe('validateOrder', () => {
     expect(validateOrder(lines, { ...customer, address: '', fulfillment: 'pickup' })).toEqual({});
   });
 
+  it('la ubicación compartida reemplaza a la dirección escrita', () => {
+    const location = { lat: 9.9, lng: -67.35, accuracy: 20 };
+    expect(validateOrder(lines, { ...customer, address: '', location })).toEqual({});
+  });
+
   it('rechaza pedido vacío y nombre faltante', () => {
     const errors = validateOrder([], { ...customer, name: ' ' });
     expect(errors.lines).toBeDefined();
@@ -47,6 +52,32 @@ describe('buildOrderMessage', () => {
     expect(message).toContain('Bs. 320,00');
     expect(message).toContain('*Dirección:* Urb. Bella Vista, casa 4');
     expect(message).toContain('*Pago:* Pago Móvil');
+  });
+
+  it('con ubicación envía el enlace del mapa y la dirección pasa a ser referencia', () => {
+    const location = { lat: 9.9116, lng: -67.3539, accuracy: 12 };
+    const message = buildOrderMessage(lines, { ...customer, address: 'Casa azul', location }, null);
+    expect(message).toContain('*Referencia:* Casa azul');
+    expect(message).toContain('*Ubicación:* https://maps.google.com/?q=9.911600,-67.353900');
+    expect(message).not.toContain('aprox.');
+  });
+
+  it('avisa si la ubicación es aproximada y omite la referencia vacía', () => {
+    const location = { lat: 9.9, lng: -67.35, accuracy: 340.4 };
+    const message = buildOrderMessage(lines, { ...customer, address: ' ', location }, null);
+    expect(message).toContain('(aprox. ±340 m)');
+    expect(message).not.toContain('Referencia');
+  });
+
+  it('no envía la ubicación si el pedido es para retirar', () => {
+    const location = { lat: 9.9, lng: -67.35, accuracy: 10 };
+    const message = buildOrderMessage(
+      lines,
+      { ...customer, fulfillment: 'pickup', location },
+      null,
+    );
+    expect(message).not.toContain('Ubicación');
+    expect(message).toContain('*Entrega:* Retiro en el local');
   });
 
   it('omite Bs si no hay tasa', () => {

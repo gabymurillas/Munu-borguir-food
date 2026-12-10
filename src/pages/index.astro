@@ -11,6 +11,7 @@ import CartSummary from '@/components/cart/CartSummary';
 import rawMenu from '@/data/menu.json';
 import { assertValidMenu } from '@/lib/menu/schema';
 import { chips } from '@/stores/ui';
+import { site } from '@/config/site';
 
 // Falla el build con un mensaje claro si alguien rompe src/data/menu.json.
 assertValidMenu(rawMenu);
@@ -41,6 +42,9 @@ const otherIds = chips
     id="contenido"
     class="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-5 pb-28 md:px-6 lg:pb-16"
   >
+    <h1 class="sr-only">
+      Menú de {site.name} en {site.address.locality}
+    </h1>
     <PromoBanners />
 
     <div class="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
