@@ -8,6 +8,7 @@ interface Props {
   productId: string;
   variant?: 'solid' | 'outline' | 'icon' | 'brand';
   label?: string;
+  class?: string;
 }
 
 /**
@@ -16,7 +17,12 @@ interface Props {
  */
 const FEEDBACK_MS = 1200;
 
-export default function AddButton({ productId, variant = 'solid', label = 'Agregar' }: Props) {
+export default function AddButton({
+  productId,
+  variant = 'solid',
+  label = 'Agregar',
+  class: className = '',
+}: Props) {
   const [added, setAdded] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -42,7 +48,7 @@ export default function AddButton({ productId, variant = 'solid', label = 'Agreg
     return (
       <span
         class={`grid shrink-0 place-items-center rounded-xl bg-cream-deep text-xs font-bold text-ink-muted ${
-          variant === 'icon' || variant === 'outline' ? 'h-11 px-2.5' : 'h-11 px-4'
+          variant === 'icon' || variant === 'outline' ? 'h-11 px-2.5' : `h-11 px-4 ${className}`
         }`}
       >
         Agotado
@@ -75,7 +81,7 @@ export default function AddButton({ productId, variant = 'solid', label = 'Agreg
       aria-label={`${label}: ${name}`}
       class={`h-11 shrink-0 rounded-xl px-4 text-sm font-bold transition-transform active:scale-95 ${
         variant === 'brand' ? 'bg-brand text-ink' : 'bg-ink text-white'
-      }`}
+      } ${className}`}
     >
       {added ? '¡Agregado!' : label}
       <span class="sr-only" aria-live="polite">

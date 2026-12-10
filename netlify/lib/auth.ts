@@ -19,8 +19,17 @@ export function hashPassword(password: string, salt = randomBytes(16)): string {
   return `scrypt:${salt.toString('hex')}:${hash.toString('hex')}`;
 }
 
+/** Tolera errores típicos al pegar en Netlify: "ADMIN_PASSWORD_HASH=" delante, comillas, espacios. */
+export function cleanStoredHash(stored: string): string {
+  return stored
+    .trim()
+    .replace(/^ADMIN_PASSWORD_HASH\s*=\s*/, '')
+    .replace(/^["']|["']$/g, '')
+    .trim();
+}
+
 export function verifyPassword(password: string, stored: string): boolean {
-  const [scheme, saltHex, hashHex] = stored.trim().split(':');
+  const [scheme, saltHex, hashHex] = cleanStoredHash(stored).split(':');
   if (scheme !== 'scrypt' || !saltHex || !hashHex) return false;
   const expected = Buffer.from(hashHex, 'hex');
   if (expected.length !== KEY_LENGTH) return false;

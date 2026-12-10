@@ -4,9 +4,14 @@ import LogoBadge from './LogoBadge.astro';
 
 interface Props {
   tone?: 'ink' | 'brand';
+  /**
+   * Oculta el texto "BORGUIR FOOD" si el contenedor (@container) es muy angosto: pasa en
+   * teléfonos pequeños o con la letra del sistema agrandada. El emblema ya lleva el nombre.
+   */
+  compactWhenNarrow?: boolean;
 }
 
-const { tone = 'ink' } = Astro.props;
+const { tone = 'ink', compactWhenNarrow = false } = Astro.props;
 ---
 
 <a
@@ -15,7 +20,12 @@ const { tone = 'ink' } = Astro.props;
   aria-label={`${site.name}, inicio`}
 >
   <LogoBadge class="size-14 shrink-0 drop-shadow-sm md:size-[4.5rem]" />
-  <span class="flex flex-col leading-none">
+  <span
+    class:list={[
+      'flex-col leading-none',
+      compactWhenNarrow ? 'hidden @min-[19.5rem]:flex' : 'flex',
+    ]}
+  >
     <span
       class:list={[
         'font-logo text-[1.5rem] tracking-wide sm:text-[1.75rem] md:text-[2rem]',

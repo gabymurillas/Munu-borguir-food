@@ -29,7 +29,7 @@ El dueño entra en **`/admin`** con su contraseña y puede cambiar precios, foto
 
 **Configuración (una sola vez):**
 
-1. `npm run admin:hash -- "la-contraseña"` → copia `ADMIN_PASSWORD_HASH` y `ADMIN_SESSION_SECRET`.
+1. `npm run admin:hash` (te pide la contraseña, oculta y dos veces) → copia `ADMIN_PASSWORD_HASH` y `ADMIN_SESSION_SECRET`.
 2. En GitHub, crea un token _fine-grained_ con acceso **solo a este repositorio** y permiso **Contents: Read and write**.
 3. En Netlify → _Site configuration → Environment variables_, agrega las variables de [`.env.example`](.env.example): `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`, `ADMIN_NAME`, `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH`.
 4. Vuelve a desplegar.

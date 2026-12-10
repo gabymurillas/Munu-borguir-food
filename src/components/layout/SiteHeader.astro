@@ -15,8 +15,8 @@ const { showSearch = false } = Astro.props;
 ---
 
 <header class="food-pattern bg-brand" style="--pattern-opacity: 0.09; --pattern-size: 200px">
-  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-3 md:gap-x-6 px-4 pt-3 pb-4 md:px-6 md:py-4">
-    <Logo />
+  <div class="@container mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-3 md:gap-x-6 px-4 pt-3 pb-4 md:px-6 md:py-4">
+    <Logo compactWhenNarrow />
 
     <div class="ml-auto flex items-center gap-2 md:order-last md:ml-0">
       <CurrencyToggle client:idle />
@@ -29,7 +29,7 @@ const { showSearch = false } = Astro.props;
       </div>
     )}
 
-    <div class="flex w-full items-center justify-between gap-3 text-xs font-semibold md:w-auto md:flex-col md:items-start md:gap-0.5">
+    <div class="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-semibold *:whitespace-nowrap md:w-auto md:flex-col md:items-start md:gap-0.5">
       <OpenStatus client:idle />
       <RateLabel client:idle />
     </div>

@@ -13,7 +13,7 @@ export default function ProductCard({ product }: Props) {
   const fromPrice = product.variants.length > 1;
 
   return (
-    <article class="flex h-full flex-col gap-2 rounded-2xl border border-line bg-white p-2.5">
+    <article class="@container flex h-full flex-col gap-2 rounded-2xl border border-line bg-white p-2.5">
       <div class="relative">
         <ProductImage product={product} class="h-32 w-full rounded-xl md:h-40" />
         {product.soldOut ? (
@@ -38,14 +38,16 @@ export default function ProductCard({ product }: Props) {
           {product.description}
         </p>
       )}
-      <div class="mt-auto flex items-end justify-between gap-2 pt-1">
+      {/* Angosta (teléfono): precio arriba y botón a todo el ancho, así nunca se desborda,
+          ni con precios en Bs ni con la letra grande del sistema. Ancha: en una fila. */}
+      <div class="mt-auto flex flex-col gap-2 pt-1 @min-[15rem]:flex-row @min-[15rem]:items-end @min-[15rem]:justify-between">
         <Price
           cents={startingPriceCents(product)}
-          class="text-lg"
+          class="text-base @min-[11rem]:text-lg"
           prefix={fromPrice ? 'desde' : undefined}
           withSecondary
         />
-        <AddButton productId={product.id} variant="solid" />
+        <AddButton productId={product.id} variant="solid" class="w-full @min-[15rem]:w-auto" />
       </div>
     </article>
   );

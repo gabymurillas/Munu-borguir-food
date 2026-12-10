@@ -21,6 +21,17 @@ describe('contraseña del admin', () => {
     expect(verifyPassword('clave-de-prueba-123', 'texto-plano')).toBe(false);
     expect(verifyPassword('clave-de-prueba-123', 'scrypt:00:11')).toBe(false);
   });
+
+  it('tolera el hash pegado con el nombre de la variable, comillas o espacios', () => {
+    expect(verifyPassword('clave-de-prueba-123', `ADMIN_PASSWORD_HASH=${stored}`)).toBe(true);
+    expect(verifyPassword('clave-de-prueba-123', ` "${stored}"\n`)).toBe(true);
+    expect(verifyPassword('clave-de-prueba-123', `'${stored}'`)).toBe(true);
+  });
+
+  it('acepta ñ, acentos y símbolos que la terminal suele alterar', () => {
+    const special = 'Señor$Bürguer^%&!2026';
+    expect(verifyPassword(special, hashPassword(special))).toBe(true);
+  });
 });
 
 describe('sesión del admin', () => {
