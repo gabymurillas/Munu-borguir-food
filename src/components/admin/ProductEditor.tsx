@@ -1,12 +1,31 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import FoodIcon from '@/components/icons/FoodIcon';
 import UiIcon from '@/components/icons/UiIcon';
-import { parsePrice, priceToInput, uniqueId, type ProductInput } from '@/lib/admin/draft';
-import type { MenuInput } from '@/lib/menu/schema';
+import {
+  parsePrice,
+  priceToInput,
+  slugify,
+  uniqueId,
+  type CategoryIcon,
+  type CategoryInput,
+  type ProductInput,
+} from '@/lib/admin/draft';
 import { toProductPhoto } from './image';
 import Switch from './Switch';
 
-type CategoryInput = MenuInput['categories'][number];
+/** Categoría que se crea junto con el producto (al guardar). */
+export interface NewCategory {
+  name: string;
+  icon: CategoryIcon;
+}
+
+const ICON_OPTIONS: { value: CategoryIcon; label: string }[] = [
+  { value: 'burger', label: 'Burger' },
+  { value: 'hotdog', label: 'Perro' },
+  { value: 'fries', label: 'Papas' },
+  { value: 'drink', label: 'Bebida' },
+  { value: 'combo', label: 'Combo' },
+];
 
 interface VariantDraft {
   key: number;
@@ -27,12 +46,22 @@ interface Props {
   categories: CategoryInput[];
   takenIds: string[];
   photoSrc: (path: string | undefined) => string | undefined;
-  onSave: (product: ProductInput, previousId: string | undefined, photo?: NewPhoto) => void;
+  /** Con `newCategory`, el producto va a esa categoría nueva (se crea al guardar). */
+  onSave: (
+    product: ProductInput,
+    previousId: string | undefined,
+    photo?: NewPhoto,
+    newCategory?: NewCategory,
+  ) => void;
   onDelete: (id: string) => void;
   onClose: () => void;
 }
 
-type Errors = Partial<Record<'name' | 'price' | 'variants' | 'badge' | 'photo', string>>;
+type Errors = Partial<
+  Record<'name' | 'category' | 'price' | 'variants' | 'badge' | 'photo', string>
+>;
+
+const NEW_CATEGORY_OPTION = '__nueva__';
 
 let nextKey = 1;
 const variantDraft = (label = '', price = ''): VariantDraft => ({ key: nextKey++, label, price });
@@ -83,6 +112,7 @@ export default function ProductEditor(props: Props) {
 
   const [name, setName] = useState(product?.name ?? '');
   const [categoryId, setCategoryId] = useState(product?.categoryId ?? props.defaultCategoryId);
+  const [newCategory, setNewCategory] = useState<NewCategory | null>(null);
   const [description, setDescription] = useState(product?.description ?? '');
   const [mode, setMode] = useState<'single' | 'variants'>(
     product?.variants ? 'variants' : 'single',
@@ -112,7 +142,16 @@ export default function ProductEditor(props: Props) {
   }, []);
 
   const preview = newPhoto?.dataUrl ?? photoSrc(image);
-  const categoryIcon = categories.find((c) => c.id === categoryId)?.icon ?? 'burger';
+  const categoryIcon =
+    newCategory?.icon ?? categories.find((c) => c.id === categoryId)?.icon ?? 'burger';
+
+  const startNewCategory = () => {
+    setNewCategory({ name: '', icon: categoryIcon });
+    // Enfoca el nombre de la categoría cuando aparece el campo.
+    requestAnimationFrame(() =>
+      dialogRef.current?.querySelector<HTMLElement>('#p-new-category')?.focus(),
+    );
+  };
 
   const pickPhoto = async (event: Event) => {
     const file = (event.currentTarget as HTMLInputElement).files?.[0];
@@ -120,9 +159,9 @@ export default function ProductEditor(props: Props) {
     setProcessing(true);
     setErrors((e) => ({ ...e, photo: undefined }));
     try {
-      const dataUrl = await toProductPhoto(file);
+      const { dataUrl, ext } = await toProductPhoto(file);
       const base = product?.id ?? (uniqueId(name, takenIds) || 'producto');
-      const path = `/images/productos/${base}-${Date.now().toString(36)}.webp`;
+      const path = `/images/productos/${base}-${Date.now().toString(36)}.${ext}`;
       setNewPhoto({ path, dataUrl });
       setImage(path);
     } catch (err) {
@@ -138,6 +177,10 @@ export default function ProductEditor(props: Props) {
     const next: Errors = {};
     const trimmedName = name.trim();
     if (!trimmedName) next.name = 'Escribe el nombre del producto.';
+    const categoryName = newCategory?.name.trim() ?? '';
+    if (newCategory && categoryName.length < 2) {
+      next.category = 'Escribe el nombre de la nueva categoría.';
+    }
 
     let single: number | undefined;
     let parsedVariants: { id: string; label: string; price: number }[] | undefined;
@@ -165,11 +208,13 @@ export default function ProductEditor(props: Props) {
     if (Object.keys(next).length > 0) {
       const first = next.name
         ? 'p-name'
-        : next.price
-          ? 'p-price'
-          : next.variants
-            ? 'p-variant-0'
-            : 'p-badge';
+        : next.category
+          ? 'p-new-category'
+          : next.price
+            ? 'p-price'
+            : next.variants
+              ? 'p-variant-0'
+              : 'p-badge';
       dialogRef.current?.querySelector<HTMLElement>(`#${first}`)?.focus();
       return;
     }
@@ -182,18 +227,30 @@ export default function ProductEditor(props: Props) {
             takenIds.filter((t) => t !== product?.id),
           );
 
+    // La foto nueva toma el nombre final del producto (pudo subirse antes de escribirlo).
+    const photo =
+      newPhoto && image === newPhoto.path
+        ? { ...newPhoto, path: newPhoto.path.replace(/[^/]+(?=-[a-z0-9]+\.(?:webp|jpg)$)/, id) }
+        : undefined;
+    const finalImage = photo?.path ?? image;
+
     const result: ProductInput = {
       id,
       categoryId,
       name: trimmedName,
       ...(description.trim() ? { description: description.trim() } : {}),
-      ...(image ? { image } : {}),
+      ...(finalImage ? { image: finalImage } : {}),
       ...(mode === 'single' ? { price: single } : { variants: parsedVariants }),
       ...(featured ? { featured: true } : {}),
       ...(badge.trim() ? { badge: badge.trim() } : {}),
       ...(!available ? { soldOut: true } : {}),
     };
-    onSave(result, product?.id, newPhoto && image === newPhoto.path ? newPhoto : undefined);
+    onSave(
+      result,
+      product?.id,
+      photo,
+      newCategory ? { name: categoryName, icon: newCategory.icon } : undefined,
+    );
   };
 
   return (
@@ -292,20 +349,118 @@ export default function ProductEditor(props: Props) {
                 />
               </Field>
 
-              <Field id="p-category" label="Categoría">
-                <select
-                  id="p-category"
-                  value={categoryId}
-                  onChange={(e) => setCategoryId(e.currentTarget.value)}
-                  class={inputClass()}
-                >
-                  {categories.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.group && c.group !== c.name ? `${c.group} · ${c.name}` : c.name}
-                    </option>
-                  ))}
-                </select>
-              </Field>
+              {newCategory ? (
+                <fieldset class="flex flex-col gap-3 rounded-2xl border-2 border-ink/15 bg-white p-3.5">
+                  <legend class="sr-only">Nueva categoría</legend>
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="p-new-category" class="text-sm font-bold">
+                      Nueva categoría
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setNewCategory(null)}
+                      class="-my-2 min-h-11 px-1 text-sm font-bold text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+                    >
+                      Usar una existente
+                    </button>
+                  </div>
+                  <input
+                    id="p-new-category"
+                    value={newCategory.name}
+                    maxLength={30}
+                    autocomplete="off"
+                    placeholder="Ej.: Postres, Arepas, Salchipapas"
+                    aria-invalid={errors.category ? true : undefined}
+                    aria-describedby={
+                      errors.category ? 'p-new-category-error' : 'p-new-category-hint'
+                    }
+                    onInput={(e) => {
+                      const value = e.currentTarget.value;
+                      setNewCategory((c) => c && { ...c, name: value });
+                    }}
+                    class={inputClass(!!errors.category)}
+                  />
+                  {errors.category ? (
+                    <p id="p-new-category-error" class="text-sm font-semibold text-danger">
+                      {errors.category}
+                    </p>
+                  ) : categories.some(
+                      (c) =>
+                        newCategory.name.trim() && slugify(c.name) === slugify(newCategory.name),
+                    ) ? (
+                    <p id="p-new-category-hint" class="text-xs font-semibold text-ink">
+                      Ya existe una categoría con ese nombre: el producto irá a esa.
+                    </p>
+                  ) : (
+                    <p id="p-new-category-hint" class="text-xs text-ink-muted">
+                      Aparecerá como un chip nuevo al final del menú.
+                    </p>
+                  )}
+                  <div
+                    role="radiogroup"
+                    aria-label="Ícono de la categoría"
+                    class="grid grid-cols-5 gap-1.5"
+                  >
+                    {ICON_OPTIONS.map((option) => {
+                      const selected = newCategory.icon === option.value;
+                      return (
+                        <button
+                          key={option.value}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+
+                          onClick={() => setNewCategory((c) => c && { ...c, icon: option.value })}
+                          class={`flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border-2 text-[11px] font-bold transition-colors ${
+                            selected
+                              ? 'border-ink bg-ink text-white'
+                              : 'border-line bg-cream text-ink hover:border-ink'
+                          }`}
+                        >
+                          <FoodIcon name={option.value} size={24} strokeWidth={1.8} />
+                          {option.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              ) : (
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="p-category" class="text-sm font-bold">
+                      Categoría
+                    </label>
+                    <button
+                      type="button"
+                      onClick={startNewCategory}
+                      class="-my-2 flex min-h-11 items-center gap-1 px-1 text-sm font-bold underline-offset-4 hover:underline"
+                    >
+                      <UiIcon name="plus" size={16} /> Nueva categoría
+                    </button>
+                  </div>
+                  <select
+                    id="p-category"
+                    value={categoryId}
+                    onChange={(e) => {
+                      const value = e.currentTarget.value;
+                      if (value === NEW_CATEGORY_OPTION) {
+                        e.currentTarget.value = categoryId;
+                        startNewCategory();
+                      } else {
+                        setCategoryId(value);
+                      }
+                    }}
+                    class={inputClass()}
+                  >
+                    {categories.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.group && c.group !== c.name ? `${c.group} · ${c.name}` : c.name}
+                      </option>
+                    ))}
+                    <option value={NEW_CATEGORY_OPTION}>+ Nueva categoría…</option>
+                  </select>
+                </div>
+              )}
 
               <Field
                 id="p-description"

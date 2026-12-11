@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawMenu from '@/data/menu.json';
 import {
+  addCategory,
   countChanges,
   lowestPrice,
   parsePrice,
@@ -74,5 +75,29 @@ describe('borrador del menú', () => {
   it('calcula el precio más bajo', () => {
     const papas = clone().products.find((p) => p.id === 'papas-fritas')!;
     expect(lowestPrice(papas)).toBe(2.5);
+  });
+});
+
+describe('categorías nuevas', () => {
+  it('crea la categoría al final y el menú sigue siendo válido', () => {
+    const { menu, id } = addCategory(clone(), '  Postres   caseros ', 'combo');
+    expect(id).toBe('postres-caseros');
+    expect(menu.categories.at(-1)).toEqual({ id, name: 'Postres caseros', icon: 'combo' });
+    const withProduct = upsertProduct(menu, {
+      id: 'quesillo',
+      categoryId: id,
+      name: 'Quesillo',
+      price: 1.5,
+    });
+    expect(menuSchema.safeParse(withProduct).success).toBe(true);
+    expect(countChanges(clone(), withProduct)).toBe(2);
+  });
+
+  it('no duplica una categoría que ya existe (aunque cambie mayúsculas o acentos)', () => {
+    const base = clone();
+    const existing = base.categories[0]!;
+    const { menu, id } = addCategory(base, existing.name.toUpperCase(), 'burger');
+    expect(id).toBe(existing.id);
+    expect(menu.categories).toHaveLength(base.categories.length);
   });
 });

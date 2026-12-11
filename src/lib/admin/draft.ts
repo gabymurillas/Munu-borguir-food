@@ -7,6 +7,8 @@ import type { MenuInput } from '@/lib/menu/schema';
  */
 
 export type ProductInput = MenuInput['products'][number];
+export type CategoryInput = MenuInput['categories'][number];
+export type CategoryIcon = CategoryInput['icon'];
 
 export function slugify(text: string): string {
   return text
@@ -63,6 +65,26 @@ export function upsertProduct(
   };
 }
 
+/**
+ * Crea una categoría al final del menú (con una grilla de tarjetas, como las demás) y devuelve
+ * su id. Si ya existe una con el mismo nombre, usa esa en vez de duplicarla.
+ */
+export function addCategory(
+  menu: MenuInput,
+  name: string,
+  icon: CategoryIcon,
+): { menu: MenuInput; id: string } {
+  const clean = name.trim().replace(/\s+/g, ' ');
+  const same = menu.categories.find((c) => slugify(c.name) === slugify(clean));
+  if (same) return { menu, id: same.id };
+  const id = uniqueId(
+    clean,
+    menu.categories.map((c) => c.id),
+    'categoria',
+  );
+  return { menu: { ...menu, categories: [...menu.categories, { id, name: clean, icon }] }, id };
+}
+
 /** Quita un producto y las promos que lo usaban (si no, el menú quedaría inválido). */
 export function removeProduct(menu: MenuInput, id: string): MenuInput {
   return {
@@ -90,5 +112,10 @@ export function countChanges(published: MenuInput, draft: MenuInput): number {
   let changes = 0;
   for (const [id, value] of after) if (before.get(id) !== value) changes += 1;
   for (const id of before.keys()) if (!after.has(id)) changes += 1;
+  // Categorías nuevas o cambiadas también cuentan como cambio pendiente.
+  const categoriesBefore = new Map(published.categories.map((c) => [c.id, stable(c)]));
+  for (const category of draft.categories) {
+    if (categoriesBefore.get(category.id) !== stable(category)) changes += 1;
+  }
   return changes;
 }

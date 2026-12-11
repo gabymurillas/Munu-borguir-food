@@ -22,7 +22,9 @@ export function buildChips(menu: Menu): Chip[] {
   }
 
   const byGroup = new Map<string, Chip>();
-  for (const category of menu.categories) {
+  // Una categoría sin productos no muestra chip (ej. si se movieron todos a otra).
+  const used = new Set(menu.products.map((p) => p.categoryId));
+  for (const category of menu.categories.filter((c) => used.has(c.id))) {
     if (!category.group) {
       chips.push({ id: category.id, label: category.name, categories: [category] });
       continue;

@@ -31,9 +31,12 @@ export interface CustomerDetails {
   location?: GeoPoint | null;
 }
 
-/** Enlace que abre el punto en Google Maps (o en la app de mapas del repartidor). */
+/**
+ * Enlace universal de Google Maps: en iPhone y Android abre la app de mapas (o la web si no está
+ * instalada) con el pin puesto. Documentado en developers.google.com/maps/documentation/urls.
+ */
 export const mapsUrl = ({ lat, lng }: GeoPoint): string =>
-  `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+  `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}`;
 
 export type OrderErrors = Partial<Record<'name' | 'address' | 'lines', string>>;
 
@@ -81,7 +84,8 @@ export function buildOrderMessage(
         location.accuracy > APPROXIMATE_ACCURACY_M
           ? ` (aprox. ±${Math.round(location.accuracy)} m)`
           : '';
-      delivery.push(`*Ubicación:* ${mapsUrl(location)}${approx}`);
+      // El enlace va solo en su línea: WhatsApp lo vuelve tocable y le pone vista previa del mapa.
+      delivery.push(`📍 *Ubicación${approx}* (toca para abrir el mapa):`, mapsUrl(location));
     }
   }
 

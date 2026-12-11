@@ -18,7 +18,7 @@ import {
 import { $cartTotalCents, $pricedLines, clearCart, updateQuantity } from '@/stores/cart';
 import { $customer, $location } from '@/stores/customer';
 import { $exchangeRate, rateValue } from '@/stores/exchange-rate';
-import LocationPicker from './LocationPicker';
+import { LocationLink, LocationStatus } from './LocationPicker';
 import PagoMovilCard from './PagoMovilCard';
 import { useHydrated } from '@/hooks/useHydratedStore';
 
@@ -199,35 +199,38 @@ export default function CheckoutForm() {
           </label>
 
           {customer.fulfillment === 'delivery' ? (
-            <div class="flex flex-col gap-3">
-              <LocationPicker />
-              <label class="flex flex-col gap-1.5 text-sm font-bold" for="direccion">
-                {location ? (
-                  <span>
-                    Punto de referencia <span class="font-normal text-ink-muted">(opcional)</span>
-                  </span>
-                ) : (
-                  'Dirección o punto de referencia'
-                )}
-                <input
-                  id="direccion"
-                  type="text"
-                  autocomplete="street-address"
-                  value={customer.address}
-                  onInput={(e) => $customer.setKey('address', e.currentTarget.value)}
-                  placeholder={
-                    location ? 'Casa azul, portón negro, frente a…' : 'Urb. Bella Vista, calle…'
-                  }
-                  aria-invalid={Boolean(errors.address)}
-                  aria-describedby={errors.address ? 'direccion-error' : undefined}
-                  class={inputClass}
-                />
-                {errors.address && (
-                  <span id="direccion-error" class="text-xs font-semibold text-danger">
-                    {errors.address}
-                  </span>
-                )}
-              </label>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-x-3">
+                <label class="text-sm font-bold" for="direccion">
+                  {location ? (
+                    <>
+                      Punto de referencia <span class="font-normal text-ink-muted">(opcional)</span>
+                    </>
+                  ) : (
+                    'Dirección o punto de referencia'
+                  )}
+                </label>
+                <LocationLink />
+              </div>
+              <input
+                id="direccion"
+                type="text"
+                autocomplete="street-address"
+                value={customer.address}
+                onInput={(e) => $customer.setKey('address', e.currentTarget.value)}
+                placeholder={
+                  location ? 'Casa azul, portón negro, frente a…' : 'Urb. Bella Vista, calle…'
+                }
+                aria-invalid={Boolean(errors.address)}
+                aria-describedby={errors.address ? 'direccion-error' : undefined}
+                class={inputClass}
+              />
+              {errors.address && (
+                <span id="direccion-error" class="text-xs font-semibold text-danger">
+                  {errors.address}
+                </span>
+              )}
+              <LocationStatus />
             </div>
           ) : (
             <p class="flex items-center gap-2 rounded-xl bg-white p-3 text-sm">

@@ -37,7 +37,7 @@ import {
  *   GITHUB_BRANCH        rama que publica Netlify (por defecto main)
  */
 
-const IMAGE_PATH = /^public\/images\/productos\/[a-z0-9-]+\.webp$/;
+const IMAGE_PATH = /^public\/images\/productos\/[a-z0-9-]+\.(webp|jpg)$/;
 const MAX_IMAGES = 12;
 const MAX_IMAGE_BASE64 = 700_000; // ~500 KB por foto (el panel las reduce a ~100 KB)
 const FAILED_LOGIN_DELAY_MS = 800;

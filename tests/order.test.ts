@@ -58,14 +58,16 @@ describe('buildOrderMessage', () => {
     const location = { lat: 9.9116, lng: -67.3539, accuracy: 12 };
     const message = buildOrderMessage(lines, { ...customer, address: 'Casa azul', location }, null);
     expect(message).toContain('*Referencia:* Casa azul');
-    expect(message).toContain('*Ubicación:* https://maps.google.com/?q=9.911600,-67.353900');
+    expect(message).toContain(
+      '📍 *Ubicación* (toca para abrir el mapa):\nhttps://www.google.com/maps/search/?api=1&query=9.911600,-67.353900',
+    );
     expect(message).not.toContain('aprox.');
   });
 
   it('avisa si la ubicación es aproximada y omite la referencia vacía', () => {
     const location = { lat: 9.9, lng: -67.35, accuracy: 340.4 };
     const message = buildOrderMessage(lines, { ...customer, address: ' ', location }, null);
-    expect(message).toContain('(aprox. ±340 m)');
+    expect(message).toContain('*Ubicación (aprox. ±340 m)*');
     expect(message).not.toContain('Referencia');
   });
 

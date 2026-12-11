@@ -53,7 +53,7 @@ Todo el menú vive en **`src/data/menu.json`** (el panel edita este mismo archiv
 - `group` en una categoría junta varias bajo un mismo chip (ej. todos los combos en "Combos").
 - Los toppings se ofrecen en las categorías con `"allowToppings": true`.
 - `promos` define los banners: el primero es el principal.
-- `image` (opcional) es una ruta dentro de `public/`, ej. `"/images/productos/mc-borguir.webp"` (recomendado: WebP, 800×600).
+- `image` (opcional) es una ruta dentro de `public/`, ej. `"/images/productos/mc-borguir.webp"` (WebP o JPG, 800×600; el panel la recorta y comprime sola: WebP en Chrome/Android, JPG en Safari/iPhone).
 
 El build valida el archivo (ids únicos, categorías existentes, precios válidos) y muestra exactamente qué está mal.
 

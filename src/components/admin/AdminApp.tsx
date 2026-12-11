@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import FoodIcon from '@/components/icons/FoodIcon';
 import UiIcon from '@/components/icons/UiIcon';
 import {
+  addCategory,
   countChanges,
   lowestPrice,
   removeProduct,
@@ -13,7 +14,7 @@ import type { MenuInput } from '@/lib/menu/schema';
 import { normalizeText } from '@/lib/text';
 import { api, ApiError, type PendingImage } from './api';
 import LoginForm from './LoginForm';
-import ProductEditor, { type NewPhoto } from './ProductEditor';
+import ProductEditor, { type NewCategory, type NewPhoto } from './ProductEditor';
 import Switch from './Switch';
 
 const DRAFT_KEY = 'bf-admin-draft';
@@ -213,8 +214,18 @@ function Dashboard({ name, onLogout }: { name: string; onLogout: () => void }) {
   const soldOutCount = draft.products.filter((p) => p.soldOut).length;
   const usedCategoryIds = new Set(draft.products.map((p) => p.categoryId));
 
-  const saveProduct = (product: ProductInput, previousId?: string, photo?: NewPhoto) => {
-    setDraft((d) => d && upsertProduct(d, product, previousId));
+  const saveProduct = (
+    product: ProductInput,
+    previousId?: string,
+    photo?: NewPhoto,
+    newCategory?: NewCategory,
+  ) => {
+    setDraft((d) => {
+      if (!d) return d;
+      if (!newCategory) return upsertProduct(d, product, previousId);
+      const created = addCategory(d, newCategory.name, newCategory.icon);
+      return upsertProduct(created.menu, { ...product, categoryId: created.id }, previousId);
+    });
     if (photo) setImages((list) => [...list.filter((i) => i.path !== photo.path), photo]);
     setEditing(null);
     setToast({

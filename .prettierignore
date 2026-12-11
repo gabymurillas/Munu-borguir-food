@@ -2,3 +2,6 @@ dist
 .astro
 node_modules
 package-lock.json
+
+# Lo escribe el panel /admin (JSON.stringify): no reformatear para no chocar con sus commits.
+src/data/menu.json
