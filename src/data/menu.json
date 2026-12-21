@@ -98,7 +98,8 @@
       "name": "Borguir Clásica",
       "description": "Carne, lechuga, cebolla caramelizada, papitas, salsas tradicionales y salsa de la casa.",
       "image": "/images/productos/borguir-clasica.webp",
-      "price": 2.8
+      "price": 2.8,
+      "soldOut": true
     },
     {
       "id": "borguir-chicken",
